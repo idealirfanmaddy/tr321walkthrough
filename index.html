@@ -408,6 +408,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
 
 /* ---------------------------------------------------------------- data */
 const CUES = [{"id":"intro","title":"Welcome to TR 321","duration":25.42,"cues":[{"start":0.3,"end":5.96,"text":"Welcome to TR 321, a smart classroom built for hybrid, collaborative learning."},{"start":6.31,"end":19.26,"text":"Over the next few minutes, we'll walk through the room together and look at the technology that lets students and tutors co-create, collaborate and connect, whether they're here in person or joining remotely."},{"start":19.61,"end":24.52,"text":"You can pause at any time, or switch to Explore mode to look around on your own."}]},{"id":"layout","title":"The room at a glance","duration":24.02,"cues":[{"start":0.3,"end":2.36,"text":"Let's start at the entrance."},{"start":2.71,"end":6.44,"text":"You come in through one of two doors at the back of the room."},{"start":6.79,"end":15.57,"text":"From here you can see the whole space: a teaching wall at the front, interactive display walls on both sides, and five group tables in between."},{"start":15.92,"end":18.94,"text":"Nothing in this room faces only one direction."},{"start":19.29,"end":23.12,"text":"Every group has a screen and a writing surface within reach."}]},{"id":"seating","title":"Flexible seating","duration":23.96,"cues":[{"start":0.3,"end":4.34,"text":"The furniture is the first thing that makes this room flexible."},{"start":4.69,"end":10.64,"text":"The tables and chairs are modern, mobile pieces on castors, so the layout can change in minutes."},{"start":10.99,"end":13.95,"text":"Group pods suit discussion and project work."},{"start":14.3,"end":18.27,"text":"Pull the tables into rows, and the same room works for a lecture."},{"start":18.62,"end":23.06,"text":"Then bring them back together into pods for collaborative learning."}]},{"id":"front","title":"Front teaching wall","duration":21.1,"cues":[{"start":0.3,"end":6.28,"text":"At the front is the main teaching wall, with two large interactive display panels side by side."},{"start":6.63,"end":11.84,"text":"A tutor can present slides on one screen while writing and annotating on the other."},{"start":12.19,"end":20.2,"text":"Both panels work as digital blackboards, support screen sharing for presentations, and connect remote learners through Zoom."}]},{"id":"camera","title":"AI tracking camera","duration":19.64,"cues":[{"start":0.3,"end":4.26,"text":"Mounted above the displays is an AI-enhanced tracking camera."},{"start":4.61,"end":10.49,"text":"It automatically focuses on whoever is speaking, zooms in, and tracks movement in real time."},{"start":10.84,"end":16.27,"text":"Tutors are free to move around the room, and remote learners always see who is talking."},{"start":16.62,"end":18.74,"text":"It's ideal for hybrid classes."}]},{"id":"mic","title":"Ceiling microphone","duration":20.93,"cues":[{"start":0.3,"end":3.42,"text":"Look up, and you'll find the ceiling microphone."},{"start":3.77,"end":7.76,"text":"It's placed to capture sound from every angle of the classroom."},{"start":8.11,"end":20.03,"text":"It amplifies the tutor's voice for students on site, and gives remote participants clear audio of classroom discussions, so they feel part of the lesson rather than listening from a distance."}]},{"id":"desk","title":"Teacher's station","duration":15.63,"cues":[{"start":0.3,"end":8.06,"text":"In the front corner is the teacher's station: a compact desktop PC on a dedicated table, with a monitor on an adjustable arm."},{"start":8.41,"end":14.73,"text":"It promotes digital tools over pen and paper, and supports efficient, technology-driven teaching."}]},{"id":"control","title":"Control panel","duration":23.33,"cues":[{"start":0.3,"end":3.82,"text":"Beside the teaching wall is the central control panel."},{"start":4.17,"end":11.57,"text":"From this one touch screen, the tutor can adjust the lighting, the smart blinds, and the overall classroom conditions."},{"start":11.92,"end":16.56,"text":"With a single tap, the lights dim and the blinds close for a presentation."},{"start":16.91,"end":22.43,"text":"Central control makes it easy to switch teaching strategies in the middle of a lesson."}]},{"id":"side","title":"Side display walls","duration":19.3,"cues":[{"start":0.3,"end":2.33,"text":"Now turn to the side walls."},{"start":2.68,"end":8.48,"text":"Each one has a pair of interactive display panels, with a writable glass board between them."},{"start":8.83,"end":18.4,"text":"During group work, each pod can use its nearest screen as a digital blackboard, share a laptop screen to present, or bring remote classmates in over Zoom."}]},{"id":"webcam","title":"HD webcams","duration":14.08,"cues":[{"start":0.3,"end":4.3,"text":"Mounted with the display panels are high-definition webcams."},{"start":4.65,"end":13.18,"text":"They provide clear visuals for online and hybrid classes, so remote participants can see the classroom and engage with it effectively."}]},{"id":"blinds","title":"Smart blinds","duration":13.91,"cues":[{"start":0.3,"end":5.66,"text":"Along the window wall, smart blinds adjust automatically to control natural light."},{"start":6.01,"end":13.01,"text":"They reduce glare on the screens and keep the room comfortable, without anyone needing to get up and pull a cord."}]},{"id":"fans","title":"Ceiling fans","duration":13.21,"cues":[{"start":0.3,"end":5.44,"text":"Overhead, ceiling fans support hybrid cooling alongside the air-conditioning."},{"start":5.79,"end":12.31,"text":"They improve air circulation and help maintain a comfortable learning environment throughout the day."}]},{"id":"summary","title":"Bringing it together","duration":22.99,"cues":[{"start":0.3,"end":2.34,"text":"So that's TR 321."},{"start":2.69,"end":13.61,"text":"Flexible furniture, interactive screens on every wall, and smart audio, video and room controls all work together, so every learner can take part fully, in the room or online."},{"start":13.96,"end":19.74,"text":"Switch to Explore mode to walk around, and select any numbered marker to revisit a feature."},{"start":20.09,"end":22.09,"text":"Thanks for joining the tour."}]}];
@@ -1759,6 +1760,10 @@ function makeFigure(color) {
   return J;
 }
 function poseFigure(J, mode, phase = 0, gesture = 0) {
+  poseMannequin(J, mode, phase, gesture);
+  if (J.person) syncPerson(J.person, J);
+}
+function poseMannequin(J, mode, phase = 0, gesture = 0) {
   const sitting = mode === 'sit';
   J.hips.position.y = sitting ? 0.55 : 0.92 + (mode === 'walk' ? Math.abs(Math.sin(phase)) * 0.02 : 0);
   J.spine.rotation.x = sitting ? 0.12 : 0;
@@ -1785,13 +1790,101 @@ function placeSeated(on) {
     poseFigure(s.J, 'sit');
   }
 }
+// keep standing and walking people out of tables and chairs, whatever layout the furniture is in (or moving to):
+// push the feet out of each piece's footprint, grown by a body radius, along the shortest way out
+function footprint(f) { // the piece's box in its own frame (pieces are a mesh, or a group once the furniture model loads)
+  if (f.box && f.box.of === f.mesh) return f.box;
+  const box = new THREE.Box3(), m = f.mesh;
+  m.updateMatrixWorld(true);
+  const inv = m.matrixWorld.clone().invert(), tmp = new THREE.Box3();
+  m.traverse((o) => { if (!o.geometry) return; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); tmp.copy(o.geometry.boundingBox).applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld)); box.union(tmp); });
+  box.of = m; f.box = box; return box;
+}
+function clearOfFurniture(x, z) {
+  for (let it = 0; it < 4; it++) {
+    let moved = false;
+    for (const f of furniture) {
+      const m = f.mesh, b = footprint(f);
+      if (b.isEmpty()) continue;
+      const r = f.table ? 0.26 : 0.2, c = Math.cos(m.rotation.y), s = Math.sin(m.rotation.y);
+      const dx = x - m.position.x, dz = z - m.position.z, lx = c * dx - s * dz, lz = s * dx + c * dz;
+      const x0 = b.min.x - r, x1 = b.max.x + r, z0 = b.min.z - r, z1 = b.max.z + r;
+      if (lx <= x0 || lx >= x1 || lz <= z0 || lz >= z1) continue;
+      const out = [[x0 - lx, 0], [x1 - lx, 0], [0, z0 - lz], [0, z1 - lz]].sort((p, q) => Math.abs(p[0] + p[1]) - Math.abs(q[0] + q[1]))[0];
+      const nx = lx + out[0], nz = lz + out[1];
+      x = m.position.x + c * nx + s * nz; z = m.position.z - s * nx + c * nz; moved = true;
+    }
+    if (!moved) break;
+  }
+  return [x, z];
+}
 function placeStanding(J, spec, time) {
   J.root.visible = !!spec; if (!spec) return;
-  J.root.position.set(spec.x, 0, spec.z);
+  const [x, z] = clearOfFurniture(spec.x, spec.z);
+  J.root.position.set(x, 0, z);
   J.root.rotation.y = spec.face ?? 0;
   poseFigure(J, spec.walk ? 'walk' : 'stand', spec.walk ? time * 7 : 0, spec.gesture || 0);
 }
 const faceTo = (x, z, tx, tz) => Math.atan2(tx - x, tz - z);
+
+/* --- generated people (people/web/*.glb, see people/CHARACTER_PIPELINE.md). Each skinned person replaces a mannequin
+   and copies the mannequin's joint rotations every frame, so poseFigure and the scenarios stay unchanged.
+   bone local = inv(parentRest) · inv(parentFix) · mannequinJoint · fix · rest, where 'fix' turns the A-pose
+   arms down to the mannequin's straight-arm rest pose. */
+const PERSON_BONES = ['hips', 'spine', 'head', 'uaL', 'uaR', 'faL', 'faR', 'thL', 'thR', 'shL', 'shR'];
+const BONE_PARENT = { spine: 'hips', head: 'spine', uaL: 'spine', uaR: 'spine', faL: 'uaL', faR: 'uaR', thL: 'hips', thR: 'hips', shL: 'thL', shR: 'thR' };
+const SEAT_HIP_Y = 0.53;
+function makePerson(gltf) {
+  const obj = cloneSkinned(gltf.scene);
+  obj.updateMatrixWorld(true);
+  const B = {};
+  obj.traverse((o) => {
+    if (o.isBone && PERSON_BONES.includes(o.name)) B[o.name] = o;
+    if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; }
+  });
+  if (PERSON_BONES.some((n) => !B[n])) return null;
+  const W = {}, fix = {}, P = { obj, B, rest: {} };
+  for (const n of PERSON_BONES) { W[n] = B[n].getWorldQuaternion(new THREE.Quaternion()); fix[n] = new THREE.Quaternion(); }
+  for (const k of ['L', 'R']) {
+    const a = B['ua' + k].getWorldPosition(new THREE.Vector3()), b = B['fa' + k].getWorldPosition(new THREE.Vector3());
+    fix['ua' + k] = fix['fa' + k] = new THREE.Quaternion().setFromUnitVectors(b.sub(a).normalize(), V(0, -1, 0));
+  }
+  for (const n of PERSON_BONES) {
+    const pn = BONE_PARENT[n];
+    const pW = pn ? W[pn] : B[n].parent.getWorldQuaternion(new THREE.Quaternion());
+    P.rest[n] = { pre: pW.clone().invert().multiply(pn ? fix[pn].clone().invert() : new THREE.Quaternion()), post: fix[n].clone().multiply(W[n]) };
+  }
+  P.hipPos = B.hips.position.clone();
+  P.hipY = B.hips.getWorldPosition(new THREE.Vector3()).y;
+  return P;
+}
+function syncPerson(P, J) {
+  for (const n of PERSON_BONES) {
+    const r = P.rest[n];
+    P.B[n].quaternion.copy(r.pre).multiply(J[n].quaternion).multiply(r.post);
+  }
+  const y = J.hips.position.y;
+  P.B.hips.position.copy(P.hipPos);
+  P.B.hips.position.y += y < 0.7 ? SEAT_HIP_Y - P.hipY : y - 0.92;
+}
+function wearPerson(J, gltf) {
+  const P = makePerson(gltf);
+  if (!P) return;
+  J.hips.visible = false;       // keep the mannequin joints for posing, hide its shapes
+  J.root.add(P.obj); J.person = P;
+}
+function loadPeople() {
+  const loader = new GLTFLoader(), cache = {};
+  // shipped as base64 inside JSON (like the furniture), so any static host serves it; parsed in memory
+  const get = (id) => (cache[id] ||= fetch(`people/web/${id}.json`).then((r) => (r.ok ? r.json() : null)).then((j) => !j ? null
+    : new Promise((res) => loader.parse(Uint8Array.from(atob(j.glb), (ch) => ch.charCodeAt(0)).buffer, '', res, () => res(null))))
+    .catch(() => null));
+  const want = [[tutor, 'tutor'], [trainee, 'trainee'],
+    ...seated.map((s, i) => [s.J, 's' + String(i + 1).padStart(2, '0')]),
+    ...crowd.map((J, k) => [J, 's' + String(k + 1).padStart(2, '0')])];
+  for (const [J, id] of want) get(id).then((g) => { if (g) wearPerson(J, g); });
+}
+setTimeout(loadPeople, 800); // after the start screen is up, so the first load stays fast
 
 /* --- drawable overlays on the displays and the control panel */
 // Rects measured from the photo textures (where each real display appears on the photo-matched wall), so the overlay
@@ -2139,7 +2232,8 @@ const SC = {
         S.cone = [x, 1.4, -4.35]; S.rec = Math.min(u, 3) / 3 * 290;
       } else {
         const k = seg(u, 3.0, 3.6);
-        S.trainee = { x: 0.2 - 2.5 * k, z: -4.35 + 0.75 * k, walk: k > 0 && k < 1, face: k < 1 ? -Math.PI / 2 : faceTo(-2.3, -3.6, 0.2, -4.35) };
+        // step aside along the open strip in front of the first row (the old spot, -2.3/-3.6, is inside a table in rows)
+        S.trainee = { x: 0.2 - 1.75 * k, z: -4.35 - 0.1 * k, walk: k > 0 && k < 1, face: k < 1 ? -Math.PI / 2 : faceTo(-1.55, -4.45, 0.2, -4.35) };
         S.badge = 'Roles rotate · next teacher up';
       }
       if (u >= 1.15 && u < 2) S.bubbles = [[1, 1.15], [9, 1.4], [14, 1.65]].filter(([, t0]) => u > t0).map(([i]) => i);
@@ -2153,7 +2247,7 @@ const SC = {
       { s: 3, p: [0.3, 1.85, -1.3], t: [-0.6, 1.3, -5.3] }, { s: 4, p: [0.3, 1.85, -1.2], t: [-0.6, 1.3, -5.3] }],
     run(u, S) {
       S.layout = 1; S.seated = true;
-      S.trainee = { x: -2.3, z: -3.6, face: faceTo(-2.3, -3.6, 1.1, -5.3) };
+      S.trainee = { x: -1.55, z: -4.45, face: faceTo(-1.55, -4.45, 1.1, -5.3) };
       S.tutor = { x: 2.75, z: -3.2, face: faceTo(2.75, -3.2, 0, -5) };
       S.screens.FL = u < 3 ? 'teach' : 'reflect';
       S.screens.FR = `video:${seg(u, 0.6, 3.6).toFixed(2)}:${u < 2 ? 0 : Math.min(4, 1 + Math.floor((u - 2) / 0.22))}`;
@@ -2166,13 +2260,17 @@ const SC = {
     run(u, S, time) {
       S.layout = 1; S.seated = false;
       Object.assign(S.screens, { LF: 'task:A', LB: 'task:B', RB: u >= 3.05 ? 'task:C:hint' : 'task:C', RF: 'task:D', FL: 'stations', FR: 'slide' });
-      // four groups of three at the side displays; they rotate one station clockwise in the third sentence
+      // four groups of three at the side displays. In the third sentence the two groups on the left swap stations
+      // ("rotate"), walking the side aisle in two lanes so they pass without touching; the right-hand groups stay
+      // ("or stay with the task that suits them"). The rows leave no gaps to cut across, so nobody leaves the aisles.
       const ST = [[-2.85, -2.19, -Math.PI / 2], [-2.85, 1.18, -Math.PI / 2], [2.85, 1.18, Math.PI / 2], [2.85, -2.19, Math.PI / 2]];
-      const k = seg(u, 2.05, 2.85), moving = k > 0 && k < 1;
+      const DEST = [1, 0, 2, 3], LANE = [-2.57, -3.02];
+      const k = seg(u, 2.0, 2.95);
       S.crowd = [];
       for (let gi = 0; gi < 4; gi++) for (let m = 0; m < 3; m++) {
-        const A = ST[gi], B = ST[(gi + 1) % 4], off = (m - 1) * 0.5;
-        const path = [[A[0], A[1] + off], [0.0 + off * 0.4, A[1] + off], [0.0 + off * 0.4, B[1] + off], [B[0], B[1] + off]];
+        const A = ST[gi], B = ST[DEST[gi]], off = (m - 1) * 0.5, dir = Math.sign(B[1] - A[1]), moving = gi < 2 && k > 0 && k < 1;
+        if (gi >= 2) { S.crowd.push({ x: A[0], z: A[1] + off, face: A[2] }); continue; }
+        const lx = LANE[gi], path = [[A[0], A[1] + off], [lx, A[1] + off + 0.3 * dir], [lx, B[1] + off - 0.3 * dir], [B[0], B[1] + off]];
         const L = [0]; for (let i = 1; i < 4; i++) L.push(L[i - 1] + Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]));
         let d = k * L[3], i = 1; while (i < 3 && d > L[i]) i++;
         const f = (d - L[i - 1]) / Math.max(1e-6, L[i] - L[i - 1]), x = path[i - 1][0] + (path[i][0] - path[i - 1][0]) * f, z = path[i - 1][1] + (path[i][1] - path[i - 1][1]) * f;
@@ -2438,5 +2536,5 @@ loadFaces((f) => { stLabel.textContent = `Loading the room… ${Math.round(f * 1
   ready = true; st.disabled = false; stLabel.textContent = 'Start guided tour'; $('startExplore').disabled = false; document.querySelectorAll('.affbtn').forEach((b) => { b.disabled = false; });
 }).catch(() => { stLabel.textContent = 'Photo failed to load'; $('glErr').textContent = "The room's photo didn't load. Check your connection and reload the page."; $('glErr').hidden = false; });
 audioFor(0);
-if (location.hostname === 'localhost') window.__dbg = { seek, setMode, setView, tour, state, camera, openInfo, pv, sun, scene, model, renderer, goSpot, SPOT, startScene, seekStep, sc: scenario, PCH, layoutCtl, screens, THREE };
+if (location.hostname === 'localhost') window.__dbg = { seek, setMode, setView, tour, state, camera, openInfo, pv, sun, scene, model, renderer, goSpot, SPOT, startScene, seekStep, sc: scenario, furniture, crowd, tutor, trainee, PCH, layoutCtl, screens, THREE };
 </script>
