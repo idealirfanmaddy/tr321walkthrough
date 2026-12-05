@@ -379,6 +379,7 @@ button { font: inherit; color: inherit; }
         </div>
       </div>
       <p class="cite">Affordances are categorised using the PST model: Wang, Q. (2024). <i>Designing technology-mediated learning environments: Perspectives, processes, and applications.</i> Springer. <a href="https://doi.org/10.1007/978-981-96-0680-1" target="_blank" rel="noopener">doi.org/10.1007/978-981-96-0680-1</a></p>
+      <p class="cite">People are remodelled from “Rigged T-Pose Human Male w 50 Face Blendshapes” by Mike Alger and “Cute Korean Girl Full Body 3D Model” by HackNetAyush (both Sketchfab, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>); posed, rigged, restyled and recoloured.</p>
       <p class="err" id="glErr" hidden>This device couldn't start 3D graphics. Try a recent version of Chrome, Safari, Edge or Firefox.</p>
     </div>
   </div>
@@ -408,7 +409,6 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
 
 /* ---------------------------------------------------------------- data */
 const CUES = [{"id":"intro","title":"Welcome to TR 321","duration":25.42,"cues":[{"start":0.3,"end":5.96,"text":"Welcome to TR 321, a smart classroom built for hybrid, collaborative learning."},{"start":6.31,"end":19.26,"text":"Over the next few minutes, we'll walk through the room together and look at the technology that lets students and tutors co-create, collaborate and connect, whether they're here in person or joining remotely."},{"start":19.61,"end":24.52,"text":"You can pause at any time, or switch to Explore mode to look around on your own."}]},{"id":"layout","title":"The room at a glance","duration":24.02,"cues":[{"start":0.3,"end":2.36,"text":"Let's start at the entrance."},{"start":2.71,"end":6.44,"text":"You come in through one of two doors at the back of the room."},{"start":6.79,"end":15.57,"text":"From here you can see the whole space: a teaching wall at the front, interactive display walls on both sides, and five group tables in between."},{"start":15.92,"end":18.94,"text":"Nothing in this room faces only one direction."},{"start":19.29,"end":23.12,"text":"Every group has a screen and a writing surface within reach."}]},{"id":"seating","title":"Flexible seating","duration":23.96,"cues":[{"start":0.3,"end":4.34,"text":"The furniture is the first thing that makes this room flexible."},{"start":4.69,"end":10.64,"text":"The tables and chairs are modern, mobile pieces on castors, so the layout can change in minutes."},{"start":10.99,"end":13.95,"text":"Group pods suit discussion and project work."},{"start":14.3,"end":18.27,"text":"Pull the tables into rows, and the same room works for a lecture."},{"start":18.62,"end":23.06,"text":"Then bring them back together into pods for collaborative learning."}]},{"id":"front","title":"Front teaching wall","duration":21.1,"cues":[{"start":0.3,"end":6.28,"text":"At the front is the main teaching wall, with two large interactive display panels side by side."},{"start":6.63,"end":11.84,"text":"A tutor can present slides on one screen while writing and annotating on the other."},{"start":12.19,"end":20.2,"text":"Both panels work as digital blackboards, support screen sharing for presentations, and connect remote learners through Zoom."}]},{"id":"camera","title":"AI tracking camera","duration":19.64,"cues":[{"start":0.3,"end":4.26,"text":"Mounted above the displays is an AI-enhanced tracking camera."},{"start":4.61,"end":10.49,"text":"It automatically focuses on whoever is speaking, zooms in, and tracks movement in real time."},{"start":10.84,"end":16.27,"text":"Tutors are free to move around the room, and remote learners always see who is talking."},{"start":16.62,"end":18.74,"text":"It's ideal for hybrid classes."}]},{"id":"mic","title":"Ceiling microphone","duration":20.93,"cues":[{"start":0.3,"end":3.42,"text":"Look up, and you'll find the ceiling microphone."},{"start":3.77,"end":7.76,"text":"It's placed to capture sound from every angle of the classroom."},{"start":8.11,"end":20.03,"text":"It amplifies the tutor's voice for students on site, and gives remote participants clear audio of classroom discussions, so they feel part of the lesson rather than listening from a distance."}]},{"id":"desk","title":"Teacher's station","duration":15.63,"cues":[{"start":0.3,"end":8.06,"text":"In the front corner is the teacher's station: a compact desktop PC on a dedicated table, with a monitor on an adjustable arm."},{"start":8.41,"end":14.73,"text":"It promotes digital tools over pen and paper, and supports efficient, technology-driven teaching."}]},{"id":"control","title":"Control panel","duration":23.33,"cues":[{"start":0.3,"end":3.82,"text":"Beside the teaching wall is the central control panel."},{"start":4.17,"end":11.57,"text":"From this one touch screen, the tutor can adjust the lighting, the smart blinds, and the overall classroom conditions."},{"start":11.92,"end":16.56,"text":"With a single tap, the lights dim and the blinds close for a presentation."},{"start":16.91,"end":22.43,"text":"Central control makes it easy to switch teaching strategies in the middle of a lesson."}]},{"id":"side","title":"Side display walls","duration":19.3,"cues":[{"start":0.3,"end":2.33,"text":"Now turn to the side walls."},{"start":2.68,"end":8.48,"text":"Each one has a pair of interactive display panels, with a writable glass board between them."},{"start":8.83,"end":18.4,"text":"During group work, each pod can use its nearest screen as a digital blackboard, share a laptop screen to present, or bring remote classmates in over Zoom."}]},{"id":"webcam","title":"HD webcams","duration":14.08,"cues":[{"start":0.3,"end":4.3,"text":"Mounted with the display panels are high-definition webcams."},{"start":4.65,"end":13.18,"text":"They provide clear visuals for online and hybrid classes, so remote participants can see the classroom and engage with it effectively."}]},{"id":"blinds","title":"Smart blinds","duration":13.91,"cues":[{"start":0.3,"end":5.66,"text":"Along the window wall, smart blinds adjust automatically to control natural light."},{"start":6.01,"end":13.01,"text":"They reduce glare on the screens and keep the room comfortable, without anyone needing to get up and pull a cord."}]},{"id":"fans","title":"Ceiling fans","duration":13.21,"cues":[{"start":0.3,"end":5.44,"text":"Overhead, ceiling fans support hybrid cooling alongside the air-conditioning."},{"start":5.79,"end":12.31,"text":"They improve air circulation and help maintain a comfortable learning environment throughout the day."}]},{"id":"summary","title":"Bringing it together","duration":22.99,"cues":[{"start":0.3,"end":2.34,"text":"So that's TR 321."},{"start":2.69,"end":13.61,"text":"Flexible furniture, interactive screens on every wall, and smart audio, video and room controls all work together, so every learner can take part fully, in the room or online."},{"start":13.96,"end":19.74,"text":"Switch to Explore mode to walk around, and select any numbered marker to revisit a feature."},{"start":20.09,"end":22.09,"text":"Thanks for joining the tour."}]}];
@@ -1731,160 +1731,587 @@ function driveLayout(dt, want) {
   setLayoutPair(layoutCtl.from, layoutCtl.to, layoutCtl.k);
 }
 
-/* --- mannequin figures: faceless, jointed, posed in code */
-const skinMat = new THREE.MeshStandardMaterial({ color: 0xe3dad1, roughness: 0.7 });
-const capsule = (r, len) => new THREE.CapsuleGeometry(r, len, 6, 12);
-function makeFigure(color) {
-  const m = new THREE.MeshStandardMaterial({ color, roughness: 0.62 });
-  const legM = new THREE.MeshStandardMaterial({ color: new THREE.Color(color).multiplyScalar(0.55), roughness: 0.7 });
-  const part = (parent, geo, mat, x, y, z, sx = 1, sy = 1, sz = 1) => { const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); o.scale.set(sx, sy, sz); o.castShadow = true; parent.add(o); return o; };
-  const joint = (parent, x, y, z) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
-  const root = new THREE.Group();
-  const hips = joint(root, 0, 0.92, 0);
-  part(hips, new THREE.SphereGeometry(0.13, 16, 12), legM, 0, 0.02, 0, 1.15, 0.7, 0.85);
-  const spine = joint(hips, 0, 0.06, 0);
-  part(spine, capsule(0.13, 0.28), m, 0, 0.25, 0, 1.15, 1, 0.72);
-  const head = joint(spine, 0, 0.52, 0);
-  part(head, new THREE.CylinderGeometry(0.04, 0.045, 0.07, 10), skinMat, 0, 0.0, 0);
-  part(head, new THREE.SphereGeometry(0.105, 20, 16), skinMat, 0, 0.12, 0.005, 0.92, 1.08, 1);
-  const J = { root, hips, spine, head };
+/* --- people: stylised figures, one smooth skinned mesh each, posed in code.
+   Every part is modelled in its joint's space, moved into the bind pose and merged into one SkinnedMesh
+   (one draw call a person). Vertices near a joint are blended between the two bones, so shoulders, elbows,
+   hips and knees bend smoothly instead of showing seams. Bone names match the rigged GLB people, so poseFigure
+   drives either. Each person gets a seeded look: skin tone, hair, build, head size and clothes. */
+const figMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.68, metalness: 0, side: THREE.DoubleSide }); // desk kits
+// people: one physical material; roughness and cloth sheen vary per vertex through a 'surf' attribute
+const personMat = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 1, metalness: 0, sheen: 1, sheenRoughness: 0.75, sheenColor: 0xffffff, side: THREE.DoubleSide });
+personMat.onBeforeCompile = (sh) => {
+  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 surf;\nvarying vec2 vSurf;')
+    .replace('#include <uv_vertex>', '#include <uv_vertex>\nvSurf = surf;');
+  sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vSurf;')
+    // chunks are expanded after this hook, so swap in edited copies of the two that matter
+    .replace('#include <roughnessmap_fragment>', THREE.ShaderChunk.roughnessmap_fragment.replace('float roughnessFactor = roughness;', 'float roughnessFactor = roughness * vSurf.x;'))
+    .replace('#include <lights_physical_fragment>', THREE.ShaderChunk.lights_physical_fragment.replace('material.sheenColor = sheenColor;', 'material.sheenColor = sheenColor * vSurf.y;'));
+};
+const SURF = { skin: [0.6, 0.03], cloth: [0.88, 0.16], hair: [0.5, 0.1], shoe: [0.4, 0.0], face: [0.62, 0.02] };
+const SKIN = [0xf0d2bb, 0xe2b996, 0xcc9d76, 0xa97754, 0x7e5339];
+const HAIR = [0x17120f, 0x241b16, 0x33251c, 0x4f3524, 0x141418];
+const HAIR_MORE = [0x6b4a2f, 0x8a5a2b, 0x7a3a2a, 0xb48a52, 0x9a9a9c, 0x2b2230];
+// every figure gets a hairstyle nobody else has: shapes are dealt out in turn (a shape only comes round again, in another
+// colour, once the whole pool has been used). The tutor's bun and the trainee's side parting are reserved up front.
+const HAIR_POOL = { f: ['long', 'bob', 'pony', 'braid', 'wavy', 'twins', 'pixie', 'space', 'lowbun', 'halfup', 'longbangs', 'sidelong', 'bowl', 'hijab', 'bun'],
+  m: ['short', 'crop', 'quiff', 'afro', 'buzz', 'curls', 'slick', 'topknot', 'shaggy', 'bowl', 'messy', 'flattop', 'mullet', 'wave', 'side'] };
+const hairTaken = new Set(), hairDealt = { f: 0, m: 0 }, hairSeen = new Set(['bun', 'side']);
+function dealHair(fem, r) {
+  const pool = HAIR_POOL[fem ? 'f' : 'm'], g = fem ? 'f' : 'm';
+  let shape = null; for (let i = 0; i < pool.length; i++) { const c = pool[(hairDealt[g] + i) % pool.length]; if (!hairSeen.has(c)) { shape = c; hairDealt[g] += i + 1; break; } }
+  if (!shape) { shape = pool[hairDealt[g]++ % pool.length]; }
+  hairSeen.add(shape);
+  return shape;
+}
+const BOTTOMS = [0x283548, 0x383c42, 0x55636f, 0x86775f, 0x2e4a66, 0x463d36];
+const SHOES = [0x1e1e20, 0x3a2b21, 0xe6e4df, 0x2c3340, 0x6b6460];
+const HIJAB = [0x6b4f6e, 0x34506b, 0xb7a389, 0x7a3b45, 0x4d6858];
+const STUDENT_COLORS = [0x5b7fa6, 0xe8e4da, 0x6f8f72, 0x8a4f5a, 0x3e5a6e, 0x9fb5ca, 0x6e6e70, 0xd5a291, 0x4f6f6a, 0xb8b2a4];
+const _pm = new THREE.Matrix4(), _pq = new THREE.Quaternion(), _pe = new THREE.Euler(), _pp = new THREE.Vector3(), _ps = new THREE.Vector3(), _pc = new THREE.Color();
+// one part: a geometry placed in its joint's space and painted one colour
+function piece(geo, color, [x, y, z] = [0, 0, 0], [sx, sy, sz] = [1, 1, 1], [rx, ry, rz] = [0, 0, 0]) {
+  const g = geo.clone();
+  g.applyMatrix4(_pm.compose(_pp.set(x, y, z), _pq.setFromEuler(_pe.set(rx, ry, rz)), _ps.set(sx, sy, sz)));
+  _pc.setHex(color);
+  const n = g.attributes.position.count, a = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { a[i * 3] = _pc.r; a[i * 3 + 1] = _pc.g; a[i * 3 + 2] = _pc.b; }
+  g.setAttribute('color', new THREE.BufferAttribute(a, 3));
+  return g;
+}
+const SKULL = new THREE.SphereGeometry(1, 28, 18); // unit sphere, sculpted per figure in makeFigure
+const FG = {
+  sph: new THREE.SphereGeometry(1, 14, 10), lo: new THREE.SphereGeometry(1, 8, 6),
+  box: new THREE.BoxGeometry(1, 1, 1), tor: new THREE.TorusGeometry(1, 0.22, 6, 16),
+  finger: new THREE.CapsuleGeometry(0.0085, 0.045, 2, 6),
+};
+// one-piece shoes: each is a lofted closed surface (rounded cross-sections from heel to toe) plus a sole, merged into a single
+// geometry, in the ankle bone's space. The ankle is 0.039 above the sole bottom (so the soles meet the floor as before).
+const SHOE_STYLES = {
+  // L length, z0 heel end, W half width, sole thickness, profile of the upper [t, height above the sole], toe roundness
+  sneaker: { z0: -0.085, L: 0.275, W: 0.054, sole: 0.022, prof: [[0, 0.07], [0.12, 0.075], [0.38, 0.06], [0.7, 0.04], [1, 0.016]], n: 2.6, toe: 0.9 },
+  flat:    { z0: -0.075, L: 0.26,  W: 0.046, sole: 0.008, prof: [[0, 0.036], [0.15, 0.032], [0.45, 0.034], [0.78, 0.026], [1, 0.008]], n: 3.2, toe: 0.55 },
+  loafer:  { z0: -0.08,  L: 0.265, W: 0.05,  sole: 0.016, prof: [[0, 0.052], [0.14, 0.05], [0.4, 0.05], [0.72, 0.036], [1, 0.012]], n: 3.0, toe: 0.75 },
+};
+function loft(st, grow, yb, color, toeTint, lift = 0) {
+  const R = 16, S = 22, pos = [], col = [], idx = [], c = new THREE.Color(color), tint = new THREE.Color(toeTint);
+  const hAt = (t) => { const p = st.prof; for (let i = 1; i < p.length; i++) if (t <= p[i][0]) { const u = (t - p[i - 1][0]) / (p[i][0] - p[i - 1][0]); return p[i - 1][1] + (p[i][1] - p[i - 1][1]) * u * u * (3 - 2 * u); } return p[p.length - 1][1]; };
+  for (let i = 0; i <= S; i++) {
+    const t = i / S, u = 2 * t - 1;
+    const endR = Math.pow(Math.max(0, 1 - Math.pow(Math.abs(u), 2.4)), 1 / 2.4);           // rounds both ends
+    const w = (st.W + grow) * (0.62 + 0.38 * Math.sin(Math.min(1, t * 1.6) * Math.PI / 2)) * (1 - (1 - st.toe) * Math.pow(Math.max(0, t - 0.5) * 2, 2) * 0.55) * (t < 0.5 ? 1 : 1) * Math.max(endR, 0);
+    const h = (grow > 0 ? st.sole : hAt(t) + grow) * Math.max(Math.pow(endR, 0.7), 0);
+    const z = st.z0 - grow + (st.L + grow * 2) * t, k = tint.clone().lerp(c, 1 - Math.min(1, Math.max(0, (t - 0.66) / 0.08)));
+    for (let j = 0; j < R; j++) {
+      const a = (j + 0.5) / R * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a), ex = 2 / st.n;
+      pos.push(Math.sign(ca) * Math.pow(Math.abs(ca), ex) * w, yb + lift + h / 2 * (1 + Math.sign(sa) * Math.pow(Math.abs(sa), ex)), z);
+      col.push(k.r, k.g, k.b);
+    }
+  }
+  for (let i = 0; i < S; i++) for (let j = 0; j < R; j++) { const a = i * R + j, b = i * R + (j + 1) % R, c2 = a + R, d = b + R; idx.push(a, c2, b, b, c2, d); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(pos.length / 3 * 2), 2)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+function shoeGeo(style, upper, sole) {
+  const st = SHOE_STYLES[style], yb = -0.039; // sole bottom, in the ankle bone's space (the ankle sits 4 cm above the sole)
+  const toe = style === 'sneaker' ? new THREE.Color(upper).lerp(new THREE.Color(0xffffff), 0.3).getHex() : upper;
+  return mergeGeometries([loft(st, 0.003, yb, sole, sole), loft(st, 0, yb, upper, toe, st.sole - 0.002)]);
+}
+const tube = (rt, rb, h, open = false) => new THREE.CylinderGeometry(rt, rb, h, 12, 1, open);
+const cap = (r, theta) => new THREE.SphereGeometry(r, 16, 8, 0, Math.PI * 2, 0, theta);
+const hood = (r, theta, open) => new THREE.SphereGeometry(r, 16, 10, Math.PI / 2 + open, Math.PI * 2 - open * 2, 0, theta);
+// strands and a parting, painted into the hair's vertex colours (head space)
+function hairTex(g, partX, scalp) {
+  const p = g.attributes.position, c = g.attributes.color, sc = new THREE.Color(scalp);
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+    let k = 0.86 + 0.2 * (0.5 + 0.5 * Math.sin(Math.atan2(x, z) * 23 + y * 31)) * (0.5 + 0.5 * Math.sin(Math.atan2(x, z) * 9 - y * 13));
+    let cr = c.getX(i) * k, cg = c.getY(i) * k, cb = c.getZ(i) * k;
+    if (partX !== null && y > 0.225 && z > -0.04 && z < 0.06 && Math.abs(x - partX) < 0.006) { cr = cr * 0.75 + sc.r * 0.25; cg = cg * 0.75 + sc.g * 0.25; cb = cb * 0.75 + sc.b * 0.25; }
+    const sheen = Math.pow(0.5 + 0.5 * Math.sin(Math.atan2(x, z) * 40 + y * 6), 6); // strand highlights
+    cr *= 0.96 + 0.12 * sheen; cg *= 0.96 + 0.12 * sheen; cb *= 0.96 + 0.12 * sheen;
+    c.setXYZ(i, cr, cg, cb);
+  }
+}
+// bones: [name, parent, local position, blend axis (bind pose), blend radius, blend band]
+function figureBones(sw) {
+  const B = [['hips', null, [0, 0.92, 0]], ['spine', 'hips', [0, 0.06, 0], 1, 0.22, 0.07], ['head', 'spine', [0, 0.52, 0], 1, 0.09, 0.035]];
   for (const s of [-1, 1]) {
     const k = s < 0 ? 'L' : 'R';
-    const ua = joint(spine, s * 0.2, 0.43, 0); part(ua, capsule(0.045, 0.2), m, 0, -0.14, 0);
-    const fa = joint(ua, 0, -0.29, 0); part(fa, capsule(0.04, 0.18), skinMat, 0, -0.12, 0); part(fa, new THREE.SphereGeometry(0.045, 10, 8), skinMat, 0, -0.27, 0.01);
-    const th = joint(hips, s * 0.09, -0.02, 0); part(th, capsule(0.065, 0.32), legM, 0, -0.21, 0);
-    const sh = joint(th, 0, -0.43, 0); part(sh, capsule(0.055, 0.32), legM, 0, -0.21, 0); part(sh, new THREE.BoxGeometry(0.09, 0.06, 0.21), legM, 0, -0.44, 0.05);
-    J['ua' + k] = ua; J['fa' + k] = fa; J['th' + k] = th; J['sh' + k] = sh;
+    B.push(['ua' + k, 'spine', [s * 0.198 * sw, 0.412, 0], -1, 0.085, 0.045], ['fa' + k, 'ua' + k, [0, -0.29, 0], -1, 0.07, 0.04],
+      ['th' + k, 'hips', [s * 0.095, -0.02, 0], -1, 0.11, 0.05], ['sh' + k, 'th' + k, [0, -0.43, 0], -1, 0.08, 0.045], ['ft' + k, 'sh' + k, [0, -0.43, 0], -1, 0.06, 0.02]); // ft: the ankle, so the shoe can tilt while the shin leans
   }
-  root.visible = false; model.add(root);
+  return B;
+}
+const smooth01 = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+function makeFigure(color, seed = 1, o = {}) {
+  const r = rng(seed * 7919 + 101), pick = (arr) => arr[Math.floor(r() * arr.length)];
+  const fem = o.fem ?? r() < 0.5;
+  const skin = o.skin ?? pick(SKIN), hairC0 = pick(HAIR);
+  const style = o.hair ?? dealHair(fem, r);
+  const hairKey = (c) => style + ':' + c, hairAll = [hairC0, ...HAIR, ...HAIR_MORE];
+  const hairC = o.hair ? hairC0 : hairAll.find((c) => !hairTaken.has(hairKey(c))) ?? hairC0; hairTaken.add(hairKey(hairC)); // no repeated (shape, colour) either
+  const bottom = o.bottom ?? pick(BOTTOMS), shoe = o.shoe ?? pick(SHOES);
+  const shoeStyle = o.shoeStyle ?? ((l) => l[Math.floor(rng(seed * 131 + 9)() * l.length)])(fem ? ['flat', 'sneaker', 'flat', 'loafer'] : ['sneaker', 'loafer', 'sneaker']); // own dice: other looks stay as they were
+  const soleC = shoeStyle === 'sneaker' ? 0xe9e7e2 : new THREE.Color(shoe).multiplyScalar(0.55).getHex();
+  const longSleeve = o.longSleeve ?? r() < 0.35, jacket = o.jacket ?? null;
+  const sw = (fem ? 0.9 : 1) * (0.96 + r() * 0.08); // shoulder width
+  const headK = 0.95 + r() * 0.1;                    // head size
+  const sleeveC = jacket ?? color, trim = new THREE.Color(color).multiplyScalar(0.8).getHex();
+  const shade = (c, k) => new THREE.Color(c).multiplyScalar(k).getHex();
+  const parts = {}; // bone name → [[geometry, surface]]
+  const add = (bone, surf, ...gs) => { (parts[bone] ||= []).push(...gs.map((g) => [g, surf])); };
+  // pelvis
+  add('hips', 'cloth', piece(FG.sph, bottom, [0, 0.02, 0], [fem ? 0.172 : 0.162, 0.105, 0.115]));
+  // torso: a turned profile, flattened front to back, narrower at the waist, sloping into the neck
+  const wst = fem ? 0.118 : 0.13, prof = [[0.001, -0.06], [wst + 0.012, -0.06], [wst + 0.01, 0.05], [wst, 0.15], [0.148, 0.27], [0.16, 0.33], [0.164, 0.36], [0.166, 0.385], [0.164, 0.405], [0.157, 0.425], [0.145, 0.445], [0.128, 0.463], [0.104, 0.48], [0.068, 0.498], [0.001, 0.51]]
+    .map(([x, y]) => new THREE.Vector2(x, y));
+  // shoulders grow out of the torso itself: the sides of the turned profile are pushed out over the arm sockets, so the
+  // sleeve tops sit inside one continuous surface (no separate shoulder ball, no crease between body and arm)
+  const shoulders = (g) => {
+    const p = g.attributes.position, nrm = g.attributes.normal, keep = nrm.array.slice();
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i), c = Math.abs(x) / (Math.hypot(x, z / 0.68) || 1);
+      const u = (y - 0.415) / 0.075, wy = Math.abs(u) < 1 ? (1 - u * u) ** 2 : 0;
+      p.setX(i, x + Math.sign(x) * 0.066 * sw * wy * c ** 4);
+    }
+    g.computeVertexNormals();
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); if (Math.abs(x) < 0.25 * Math.abs(z)) nrm.setXYZ(i, keep[i * 3], keep[i * 3 + 1], keep[i * 3 + 2]); } // lathe seam at the front
+    return g;
+  };
+  add('spine', 'cloth', shoulders(piece(new THREE.LatheGeometry(prof, 24), color, [0, 0, 0], [sw, 1, 0.68])),
+    piece(FG.tor, trim, [0, 0.497, 0.006], [0.054, 0.047, 0.06], [Math.PI / 2 + 0.25, 0, 0]),
+    piece(FG.lo, color, [0, 0.468, -0.012], [0.1 * sw, 0.045, 0.06]),                          // trapezius
+    piece(tube(wst + 0.014, wst + 0.016, 0.03, true), trim, [0, -0.045, 0], [sw, 1, 0.69]));     // shirt hem
+  if (jacket) add('spine', 'cloth', shoulders(piece(new THREE.LatheGeometry(prof.map((p) => new THREE.Vector2(p.x * 1.07 + 0.004, p.y)).slice(1, -2), 16, 0.42, Math.PI * 2 - 0.84), jacket, [0, 0.004, 0], [sw, 1, 0.7])));
+  // head: neck, skull, jaw, ears, nose, a soft stylised face, then hair (scaled per person about the neck)
+  const hd = [], hs = [], hh = [];
+  // head: neck, a sculpted skull (brow, cheekbones, jaw and chin shaped from one sphere), ears, real eyes, a nose and lips.
+  // Face proportions use their own dice (fr), so the hair, pose and clothes rolls stay as they were.
+  const fr = rng(seed * 977 + 5), fw = (a, b) => a + fr() * (b - a);
+  const faceW = fw(0.92, 1.06), jawW = fem ? fw(0.78, 0.9) : fw(0.86, 0.98), chinJ = fw(0.6, 1.3), noseS = fw(0.85, 1.2);
+  const eyeSp = fw(0.92, 1.08), eyeS = fw(0.9, 1.1), lipF = fw(0.85, 1.2);
+  const smile = o.smile ?? (seed * 37) % 2 === 0; // about half the crowd smiles; the rest stay neutral (no rng used, so other rolls are unchanged)
+  const irisC = [0x5a3a1e, 0x2b4a6b, 0x3d5a3a, 0x3b3b3e, 0x6b4a2a, 0x2e6e8e][Math.floor(fr() * 6)];
+  const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  // skull deformation as functions of height, so the loop below and surf() (where the face surface is) agree
+  const fxY = (y) => (1 + (jawW - 1) * ss(0.1, -0.7, y)) * (1 + 0.05 * Math.max(0, 1 - ((y - 0.08) / 0.2) ** 2));                                  // narrow jaw, cheekbones
+  const fzY = (y) => (1 + (0.12 + 0.1 * (chinJ - 1)) * ss(0.1, -0.7, y)) * (1 + 0.05 * Math.max(0, 1 - ((y - 0.38) / 0.14) ** 2));                // fuller lower face and chin, brow ridge
+  const skull = SKULL.clone(), sp = skull.attributes.position;
+  for (let i = 0; i < sp.count; i++) { const y = sp.getY(i); sp.setXYZ(i, sp.getX(i) * fxY(y), y, sp.getZ(i) * (sp.getZ(i) > 0 ? fzY(y) : 1)); }
+  skull.computeVertexNormals();
+  // where the front of the face is at (x, y) in head space, so every feature sits on the surface whatever the face shape
+  const surf = (x, y) => { const ty = (y - 0.145) / 0.108, x0 = x / (0.09 * faceW) / fxY(ty); return 0.004 + 0.1 * fzY(ty) * Math.sqrt(Math.max(0, 1 - x0 * x0 - ty * ty)); };
+  hd.push(piece(tube(0.043, 0.058, 0.11), skin, [0, 0.035, 0]), piece(skull, skin, [0, 0.145, 0.004], [0.09 * faceW, 0.108, 0.1]));
+  for (const s of [-1, 1]) hd.push(piece(FG.lo, skin, [s * 0.09 * faceW, 0.135, -0.005], [0.01, 0.024, 0.018]));
+  // a stylised mannequin face, kept subtle: large almond eyes with the iris filling the opening and a thin lid, soft brows,
+  // a long straight nose with a rounded tip, and a long thin mouth (reference: shop-window mannequin heads)
+  const eyeX = 0.036 * eyeSp, eyeY = 0.153, lipC = new THREE.Color(skin).lerp(new THREE.Color(0xa05050), 0.18).getHex();
+  for (const s of [-1, 1]) {
+    const ex = s * eyeX, ez = surf(ex, eyeY);
+    hs.push(piece(FG.lo, shade(skin, 0.93), [ex, eyeY - 0.001, ez - 0.0078], [0.0245 * eyeS, 0.0155, 0.0085]),             // shallow socket (below the eyeball)
+      piece(FG.lo, 0xf1eee8, [ex, eyeY, ez - 0.0055], [0.0188 * eyeS, 0.0098, 0.009]),                                    // white
+      piece(FG.lo, irisC, [ex, eyeY, ez - 0.0005], [0.0086 * eyeS, 0.0086 * eyeS, 0.0045]),                               // iris
+      piece(FG.lo, 0x120e0c, [ex, eyeY, ez + 0.0022], [0.0038 * eyeS, 0.0038 * eyeS, 0.0024]),                            // pupil
+      piece(FG.lo, 0xffffff, [ex + 0.0028 * s, eyeY + 0.0032, ez + 0.0038], [0.0012, 0.0012, 0.0008]),                    // catchlight
+      piece(FG.lo, shade(skin, 0.94), [ex, eyeY + 0.0087, ez - 0.003], [0.0198 * eyeS, 0.0036, 0.0078]),                 // thin upper lid
+      piece(FG.lo, shade(skin, 0.42), [ex, eyeY + 0.0099, ez - 0.0008], [0.0188 * eyeS, 0.0017, 0.0056]),                // lash line
+      piece(FG.finger, hairC, [ex + s * 0.002, eyeY + 0.0205, surf(ex, eyeY + 0.0205) - 0.004], [0.55, 0.62, 0.5], [0, 0, Math.PI / 2 + s * 0.1]));  // brow
+  }
+  // nose: a long straight bridge, a rounded tip, soft wings and shadowed nostrils
+  const nS = noseS;
+  hs.push(piece(FG.lo, shade(skin, 0.98), [0, 0.123, surf(0, 0.123) - 0.0005], [0.0085 * nS, 0.03, 0.0078]),
+    piece(FG.lo, skin, [0, 0.097, surf(0, 0.097) + 0.0035], [0.0115 * nS, 0.0105, 0.0112]));
+  for (const s of [-1, 1]) hs.push(piece(FG.lo, shade(skin, 0.97), [s * 0.0092 * nS, 0.094, surf(s * 0.0092, 0.094) + 0.0005], [0.0075, 0.0085, 0.0075]),
+    piece(FG.lo, shade(skin, 0.58), [s * 0.0048 * nS, 0.0905, surf(0, 0.0905) + 0.0058], [0.0036, 0.0022, 0.0024]));
+  // mouth: long, thin, barely-there lips with a fine line between them
+  const my = 0.068;
+  hs.push(piece(FG.lo, lipC, [0, my + 0.0035, surf(0, my + 0.0035) - 0.0016], [0.024 * lipF, 0.0032, 0.0055]),
+    piece(FG.lo, lipC, [0, my - 0.003, surf(0, my - 0.003) - 0.0016], [0.0215 * lipF, 0.0047, 0.0058]),
+    piece(FG.finger, shade(lipC, 0.62), [0, my, surf(0, my) + 0.0032], [0.6 * lipF, 0.4, 0.45], [0, 0, Math.PI / 2]));
+  // closed-lip smile (some figures): the line dips a touch at the centre and the corners lift and pull outwards, all on the surface
+  if (smile) {
+    hs.push(piece(FG.finger, shade(lipC, 0.62), [0, my - 0.0012, surf(0, my - 0.0012) + 0.0030], [0.42 * lipF, 0.4, 0.45], [0, 0, Math.PI / 2]));
+    for (const s of [-1, 1]) {
+      const cx = s * 0.0125 * lipF, cy = my + 0.0024;
+      hs.push(piece(FG.lo, lipC, [cx, cy, surf(cx, cy) - 0.0012], [0.0062, 0.0036, 0.0055], [0, 0, s * -0.5]),
+        piece(FG.finger, shade(lipC, 0.62), [cx + s * 0.0006, cy + 0.0006, surf(cx, cy) + 0.0022], [0.3, 0.3, 0.35], [0, 0, s * 0.5]));
+    }
+  }
+  const crown = (theta, tilt = -0.42, rr = 0.1) => piece(cap(rr, theta + 0.2), hairC, [0, 0.152, -0.012], [1.04, 1.17, 1.13], [tilt - 0.12, 0, 0]); // a little more coverage, so the forehead never shows between cap and fringe
+  const volume = () => piece(cap(0.1, Math.PI * 0.3), hairC, [0, 0.165, -0.02], [1.08, 1.2, 1.15], [-0.5, 0, 0]);
+  const fringe = (n, w, dy = 0) => { for (let i = 0; i < n; i++) { const t = (i / (n - 1) - 0.5) * 2, x = t * w; hh.push(piece(FG.lo, hairC, [x, 0.197 + dy - Math.abs(t) * 0.012, 0.094 * Math.cos(x / 0.1) - 0.004], [0.026, 0.016, 0.02], [0.2, 0, -t * 0.4])); } };
+  let partX = null;
+  if (style === 'short') { hh.push(crown(Math.PI * 0.57), volume()); fringe(5, 0.055); }
+  else if (style === 'crop') hh.push(crown(Math.PI * 0.56, -0.36, 0.097));
+  else if (style === 'side') { partX = 0.035; hh.push(crown(Math.PI * 0.57), volume(), piece(FG.lo, hairC, [0.0, 0.232, 0.035], [0.075, 0.03, 0.065], [0, 0, -0.2])); fringe(4, 0.045, 0.004); }
+  else if (style === 'bun') { hh.push(crown(Math.PI * 0.55, -0.48), piece(FG.sph, hairC, [0, 0.215, -0.085], [0.047, 0.044, 0.044])); }
+  else if (style === 'pony') { hh.push(crown(Math.PI * 0.55, -0.48), piece(tube(0.028, 0.012, 0.17), hairC, [0, 0.1, -0.122], [1, 1, 1], [0.3, 0, 0]), piece(FG.lo, hairC, [0, 0.165, -0.11], [0.022, 0.02, 0.02])); }
+  else if (style === 'bob') { hh.push(crown(Math.PI * 0.5, -0.5), piece(hood(0.104, Math.PI * 0.72, 0.95), hairC, [0, 0.15, -0.008], [1.06, 1.15, 1.12])); fringe(6, 0.06, 0.002); }
+  else if (style === 'buzz') hh.push(crown(Math.PI * 0.5, -0.3, 0.092));
+  else if (style === 'quiff') { hh.push(crown(Math.PI * 0.56, -0.4), piece(FG.sph, hairC, [0, 0.262, 0.045], [0.07, 0.036, 0.062], [0.45, 0, 0])); }
+  else if (style === 'afro') hh.push(piece(FG.sph, hairC, [0, 0.2, -0.03], [0.135, 0.135, 0.125]));
+  else if (style === 'curls') { hh.push(crown(Math.PI * 0.56, -0.4)); for (let i = 0; i < 11; i++) { const a2 = i * 2.4, rr = 0.045 + (i % 3) * 0.014; hh.push(piece(FG.lo, hairC, [Math.sin(a2) * rr * 1.5, 0.245 + (i % 4) * 0.007, 0.03 - Math.cos(a2) * rr * 1.1], [0.032, 0.03, 0.032])); } fringe(4, 0.05, 0.004); }
+  else if (style === 'messy') { hh.push(crown(Math.PI * 0.56, -0.4), volume()); for (let i = 0; i < 7; i++) { const t = i / 6 - 0.5; hh.push(piece(FG.lo, hairC, [t * 0.16, 0.262 - Math.abs(t) * 0.05, 0.01 + (i % 2) * 0.04 - 0.03], [0.022, 0.03, 0.026], [0.3 * (i % 3 - 1), 0, -t * 1.4])); } fringe(3, 0.05, 0.006); }
+  else if (style === 'flattop') hh.push(crown(Math.PI * 0.5, -0.3, 0.094), piece(FG.box, hairC, [0, 0.262, -0.005], [0.15, 0.022, 0.15]));
+  else if (style === 'mullet') { hh.push(crown(Math.PI * 0.55, -0.4, 0.097), piece(tube(0.07, 0.05, 0.1), hairC, [0, 0.07, -0.075], [1, 1, 0.7])); fringe(4, 0.05, 0.002); }
+  else if (style === 'wave') { hh.push(crown(Math.PI * 0.57, -0.4), volume()); for (let i = 0; i < 4; i++) hh.push(piece(FG.lo, hairC, [-0.05 + i * 0.033, 0.252, 0.05 - (i % 2) * 0.012], [0.036, 0.016, 0.03], [0.4, 0, 0.3])); fringe(5, 0.055); }
+  else if (style === 'slick') hh.push(crown(Math.PI * 0.57, -0.62, 0.099));
+  else if (style === 'topknot') { hh.push(crown(Math.PI * 0.52, -0.36, 0.095), piece(FG.sph, hairC, [0, 0.282, -0.03], [0.04, 0.042, 0.04])); }
+  else if (style === 'shaggy') { hh.push(crown(Math.PI * 0.57), volume(), piece(hood(0.104, Math.PI * 0.62, 1.3), hairC, [0, 0.15, -0.008], [1.07, 1.12, 1.12])); fringe(7, 0.07); }
+  else if (style === 'bowl') { hh.push(crown(Math.PI * 0.52, -0.5), piece(hood(0.104, Math.PI * 0.6, 0.95), hairC, [0, 0.158, -0.008], [1.06, 1.12, 1.12])); fringe(8, 0.07, 0.002); }
+  else if (style === 'long' || style === 'longbangs' || style === 'wavy' || style === 'sidelong' || style === 'halfup') {
+    hh.push(crown(Math.PI * 0.5, -0.5), piece(hood(0.106, Math.PI * (style === 'halfup' ? 0.82 : 0.95), 1.0), hairC, [0, 0.15, -0.008], [1.06, style === 'halfup' ? 1.35 : 1.5, 1.12]));
+    if (style === 'longbangs') fringe(7, 0.065, 0.002);
+    if (style === 'sidelong') { partX = 0.035; hh.push(piece(FG.lo, hairC, [0.02, 0.23, 0.04], [0.075, 0.03, 0.065], [0, 0, -0.2])); fringe(3, 0.04, 0.004); }
+    if (style === 'wavy') for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) hh.push(piece(FG.lo, hairC, [sd * (0.1 + (i % 2) * 0.012), 0.07 - i * 0.045, -0.035], [0.03, 0.04, 0.045]));
+    if (style === 'halfup') hh.push(piece(FG.sph, hairC, [0, 0.262, -0.035], [0.034, 0.03, 0.032]));
+  }
+  else if (style === 'braid') { hh.push(crown(Math.PI * 0.55, -0.48)); for (let i = 0; i < 6; i++) hh.push(piece(FG.lo, hairC, [0, 0.12 - i * 0.034, -0.118 - i * 0.004], [0.026, 0.021, 0.024])); }
+  else if (style === 'twins') { hh.push(crown(Math.PI * 0.55, -0.48)); for (const sd of [-1, 1]) { hh.push(piece(tube(0.024, 0.012, 0.15), hairC, [sd * 0.105, 0.065, -0.04], [1, 1, 1], [0.1, 0, sd * -0.08]), piece(FG.lo, hairC, [sd * 0.103, 0.17, -0.03], [0.02, 0.02, 0.02])); } }
+  else if (style === 'space') { hh.push(crown(Math.PI * 0.55, -0.48)); for (const sd of [-1, 1]) hh.push(piece(FG.sph, hairC, [sd * 0.072, 0.252, -0.02], [0.04, 0.04, 0.04])); }
+  else if (style === 'lowbun') { hh.push(crown(Math.PI * 0.55, -0.48), piece(FG.sph, hairC, [0, 0.085, -0.12], [0.044, 0.042, 0.042])); }
+  else if (style === 'pixie') { hh.push(crown(Math.PI * 0.56, -0.36, 0.097)); fringe(6, 0.07, 0.004); for (const sd of [-1, 1]) hh.push(piece(FG.lo, hairC, [sd * 0.094, 0.15, -0.02], [0.016, 0.04, 0.05])); }
+  else if (style === 'hijab') {
+    const hc = pick(HIJAB);
+    hh.push(piece(hood(0.118, Math.PI * 0.86, 0.75), hc, [0, 0.14, -0.004], [0.94, 1.06, 1.04]), piece(tube(0.08, 0.17, 0.17, true), hc, [0, -0.02, -0.008], [1, 1, 0.78]));
+  }
+  if (style !== 'hijab') hh.forEach((g) => hairTex(g, partX, skin));
+  const hk = new THREE.Matrix4().makeScale(headK, headK, headK);
+  [...hd, ...hs, ...hh].forEach((g) => g.applyMatrix4(hk));
+  add('head', 'skin', ...hd); add('head', 'face', ...hs); add('head', style === 'hijab' ? 'cloth' : 'hair', ...hh);
+  for (const s of [-1, 1]) {
+    const k = s < 0 ? 'L' : 'R', lc = longSleeve || jacket;
+    // arm: sleeve (short or long), elbow, forearm, a hand with four fingers and a thumb
+    // the sleeve top is a capsule end tucked inside the torso's shoulder (see shoulders()), so there is no ridge
+    if (lc) add('ua' + k, 'cloth', piece(new THREE.CapsuleGeometry(0.052, 0.23, 6, 12), sleeveC, [0, -0.145, 0]), piece(tube(0.05, 0.044, 0.04), sleeveC, [0, -0.27, 0]));
+    else { add('ua' + k, 'cloth', piece(new THREE.CapsuleGeometry(0.054, 0.08, 6, 12), sleeveC, [0, -0.075, 0]), piece(tube(0.054, 0.052, 0.05, true), sleeveC, [0, -0.115, 0]), piece(tube(0.057, 0.057, 0.016, true), trim, [0, -0.14, 0]));
+      add('ua' + k, 'skin', piece(tube(0.043, 0.039, 0.15), skin, [0, -0.2, 0])); }
+    add('fa' + k, lc ? 'cloth' : 'skin', piece(FG.sph, lc ? sleeveC : skin, [0, 0, 0], [0.044, 0.044, 0.044]), piece(tube(lc ? 0.045 : 0.04, lc ? 0.037 : 0.031, 0.21), lc ? sleeveC : skin, [0, -0.105, 0]));
+    if (lc) add('fa' + k, 'cloth', piece(tube(0.04, 0.04, 0.025, true), jacket ? shade(jacket, 0.85) : trim, [0, -0.2, 0]));
+    const hand = [piece(tube(0.03, 0.027, 0.04), skin, [0, -0.215, 0]), piece(FG.sph, skin, [0, -0.262, 0.004], [0.021, 0.042, 0.04])];
+    for (let f = 0; f < 4; f++) hand.push(piece(FG.finger, skin, [0.002, -0.31 + Math.abs(f - 1.5) * 0.005, 0.027 - f * 0.0165], [1.05, 1 - Math.abs(f - 1.5) * 0.1, 1.05])); // fingers together
+    hand.push(piece(FG.finger, skin, [-s * 0.012, -0.262, 0.044], [1.1, 0.8, 1.1], [0.55, 0, s * 0.2]));
+    if (o.pen && k === 'R') hand.push(piece(tube(0.0045, 0.0045, 0.14), 0x1f4fa8, [-0.012, -0.3, 0.03], [1, 1, 1], [1.1, 0, 0.2]));
+    add('fa' + k, 'skin', ...hand);
+    // leg: trouser thigh with a full hip ball, knee, shin with a hem, shoe with a sole
+    add('th' + k, 'cloth', piece(FG.sph, bottom, [0, 0, 0], [0.084, 0.084, 0.084]), piece(tube(0.084, 0.062, 0.45), bottom, [0, -0.215, 0]));
+    add('sh' + k, 'cloth', piece(FG.sph, bottom, [0, 0, 0], [0.068, 0.068, 0.068]), piece(tube(0.062, 0.05, 0.41), bottom, [0, -0.2, 0]),
+      piece(tube(0.053, 0.053, 0.03, true), shade(bottom, 0.85), [0, -0.39, 0]));
+    add('ft' + k, 'shoe', shoeGeo(shoeStyle, shoe, soleC));
+  }
+  // bones in the bind pose
+  const J = { root: new THREE.Group() }, defs = figureBones(sw), bones = [], info = {};
+  for (const [name, parent, pos, axis, R, band] of defs) {
+    const b = new THREE.Bone(); b.name = name; b.position.set(...pos); if (parent) J[parent].add(b);
+    J[name] = b; bones.push(b); info[name] = { i: bones.length - 1, parent, axis, R, band, kids: [] };
+    if (parent) info[parent].kids.push(name);
+  }
+  bones[0].updateMatrixWorld(true);
+  for (const n in info) info[n].P = new THREE.Vector3().setFromMatrixPosition(J[n].matrixWorld);
+  // move each part into the bind pose, then weight it: near a joint, blend smoothly between the two bones
+  const geos = [], v = new THREE.Vector3(), d = new THREE.Vector3();
+  const blend = (n, x) => { // → [weight to n, distance] or null when x is outside n's blend zone
+    const b = info[n]; if (!b.axis) return null;
+    d.subVectors(x, b.P); const s = d.y * b.axis, radial = Math.hypot(d.x, d.z);
+    if (radial > b.R || Math.abs(s) > b.band * 2) return null;
+    return [smooth01(-b.band, b.band, s), d.length()];
+  };
+  for (const n in parts) for (const [g, surf] of parts[n]) {
+    g.applyMatrix4(J[n].matrixWorld);
+    const cnt = g.attributes.position.count, si = new Uint16Array(cnt * 4), sw4 = new Float32Array(cnt * 4), sf = new Float32Array(cnt * 2);
+    const col = g.attributes.color, nor = g.attributes.normal;
+    for (let i = 0; i < cnt; i++) {
+      v.fromBufferAttribute(g.attributes.position, i);
+      let best = null; // [boneA, wA, boneB, dist]
+      const own = blend(n, v); if (own && info[n].parent) best = [n, own[0], info[n].parent, own[1]];
+      for (const c of info[n].kids) { const k2 = blend(c, v); if (k2 && (!best || k2[1] < best[3])) best = [c, k2[0], n, k2[1]]; }
+      if (best) { si[i * 4] = info[best[0]].i; sw4[i * 4] = best[1]; si[i * 4 + 1] = info[best[2]].i; sw4[i * 4 + 1] = 1 - best[1]; }
+      else { si[i * 4] = info[n].i; sw4[i * 4] = 1; }
+      sf[i * 2] = SURF[surf][0]; sf[i * 2 + 1] = SURF[surf][1];
+      const ao = n === 'head' ? 1 : 1 - 0.2 * Math.max(0, -nor.getY(i)); // undersides a little darker (not the head: it shows where parts meet)
+      col.setXYZ(i, col.getX(i) * ao, col.getY(i) * ao, col.getZ(i) * ao);
+    }
+    g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw4, 4));
+    g.setAttribute('surf', new THREE.Float32BufferAttribute(sf, 2));
+    if (!g.index) g.setIndex([...Array(cnt).keys()]);
+    geos.push(g);
+  }
+  const mesh = new THREE.SkinnedMesh(mergeGeometries(geos), personMat);
+  geos.forEach((g) => g.dispose());
+  mesh.castShadow = true; mesh.frustumCulled = false;
+  mesh.add(bones[0]); J.root.add(mesh); mesh.updateMatrixWorld(true);
+  mesh.bind(new THREE.Skeleton(bones));
+  J.mesh = mesh; J.style = o.style ?? 'type'; J.headK = headK; J.hair = style + ':' + hairC.toString(16);
+  Object.assign(J, { fem, seed, skin, hairC, hairStyle: style, opts: o }); // read by people/glb_people.js
+  J.root.scale.setScalar(o.height ?? (fem ? 0.96 : 0.99) + r() * 0.04);
+  J.root.visible = false; model.add(J.root);
   return J;
 }
-function poseFigure(J, mode, phase = 0, gesture = 0) {
-  poseMannequin(J, mode, phase, gesture);
-  if (J.person) syncPerson(J.person, J);
+// poses. 'work' takes the person's desk style: type (laptop), chin (chin on hand), write (notebook), back (sits back, hands in lap).
+// Seated people are solved against the furniture so nothing passes through it: dev/collide.js checks this.
+const SEAT_TOP = 0.497, SEAT_FRONT = 0.08;  // cushion top, and how far the seat's front edge is ahead of the hip joint (world m)
+const L_UA = 0.29, L_FA = 0.262;            // shoulder → elbow, elbow → palm centre
+// legs: hips just high enough that the thighs rest on the cushion all the way to its front edge,
+// thighs sloping down so the shins stand upright and the soles reach the floor
+function seatLegs(J) {
+  const s = J.root.scale.x, top = SEAT_TOP / s, rf = (SEAT_FRONT + SEAT_ROOT - (J.seatAt ?? SEAT_ROOT)) / s, R = J.thighR ?? 0.086; // R: thigh underside below the joint (the GLB people measure their own)
+  const a = Math.asin(clamp((top + R - 0.473) / (0.43 - rf), 0.05, 0.7)), tj = 0.473 + 0.43 * Math.sin(a);
+  J.hips.position.y = tj + 0.02;
+  for (const k of ['L', 'R']) { J['th' + k].rotation.set(-(Math.PI / 2 - a), 0, 0); J['sh' + k].rotation.set(Math.PI / 2 - a, 0, 0); J['ft' + k].rotation.set(0, 0, 0); }
+  return { tj, a };
 }
-function poseMannequin(J, mode, phase = 0, gesture = 0) {
-  const sitting = mode === 'sit';
-  J.hips.position.y = sitting ? 0.55 : 0.92 + (mode === 'walk' ? Math.abs(Math.sin(phase)) * 0.02 : 0);
-  J.spine.rotation.x = sitting ? 0.12 : 0;
-  for (const k of ['L', 'R']) {
-    const s = k === 'L' ? 1 : -1, sw = mode === 'walk' ? Math.sin(phase) * s : 0;
-    J['th' + k].rotation.x = sitting ? -Math.PI / 2 : sw * 0.45;
-    J['sh' + k].rotation.x = sitting ? Math.PI / 2 - 0.05 : (mode === 'walk' ? Math.max(0, -Math.sin(phase) * s) * 0.6 : 0);
-    J['ua' + k].rotation.set(sitting ? -0.55 : -sw * 0.35, 0, (k === 'L' ? 1 : -1) * 0.07);
-    J['fa' + k].rotation.x = sitting ? -0.95 : -0.15;
+// two-bone reach: point the arm so the palm centre lands on t (root space), elbow bending down and back
+function reach(J, k, t, lean) {
+  const ua = J['ua' + k], fa = J['fa' + k];
+  const sy = J.hips.position.y + 0.06 + ua.position.y * Math.cos(lean), sz = ua.position.y * Math.sin(lean);
+  const dy = t[1] - sy, dz = t[2] - sz;
+  const D = Math.min(Math.hypot(dy, dz), L_UA + L_FA - 0.004);
+  const phi = Math.atan2(dz, -dy), th = Math.acos(clamp((L_UA * L_UA + D * D - L_FA * L_FA) / (2 * L_UA * D), -1, 1));
+  const al = phi - th, ez = sz + L_UA * Math.sin(al), ey = sy - L_UA * Math.cos(al);
+  const be = Math.atan2(t[2] - ez, -(t[1] - ey));
+  // the upper arm flares out a little so the elbow clears the ribs; the forearm then swings back in to reach the target's x
+  const sx = Math.sign(ua.position.x), zu = sx * 0.1, ex = ua.position.x + L_UA * Math.sin(zu);
+  ua.rotation.set(-al - lean, 0, zu);
+  fa.rotation.set(al - be, 0, Math.asin(clamp((t[0] - ex) / L_FA, -0.7, 0.7)) - zu);
+}
+const LEAN = { type: 0.3, write: 0.32, chin: 0.46, back: -0.1, sit: 0.08 };
+// Walking (after a side-on reference of a real walker): upright torso with a hint of forward lean, long easy strides on nearly
+// straight legs, heel strike then toe-off, a gentle hip bob, and arms swinging opposite the legs with the elbows softly bent.
+// Each foot is placed by two-bone IK on a gait cycle, so a planted foot stays put on the floor while the body moves over it (no
+// skating). One cycle = two steps (GAIT_M_PER_CYCLE of travel); stance is 62% of it, then the foot lifts and swings forward.
+// The sole is raised by the shoe's heel/toe tilt so the shoe never sinks in.
+const L_TH = 0.43, L_SH = 0.43, ANK = 0.039, STANCE = 0.62, STEP_LIFT = 0.06; // ANK: ankle height above the sole
+const HIP_MID = 0.9, HIP_BOB = 0.03; // hip-joint height at mid-stance, and how far it dips when both feet are down
+const _gz = [0, 0];
+// foot pitch over one leg's cycle (toe up +): lands on the heel, rolls flat, the heel lifts for toe-off, then swings through
+function footPitch(c) {
+  if (c < 0.08) return 0.3 * (1 - c / 0.08);
+  if (c < 0.38) return 0;
+  if (c < STANCE) { const u = (c - 0.38) / (STANCE - 0.38); return -0.55 * u * u * (3 - 2 * u); }
+  const u = (c - STANCE) / (1 - STANCE); return -0.55 + 0.85 * (u * u * (3 - 2 * u));
+}
+// Fine floor fit: the shoes' real lowest point is measured once per figure over the gait cycle (its own shoe shape and size) and the
+// hips nudged by that much each frame, so the stance foot rests on the floor at every phase instead of floating or sinking a cm.
+const WALK_BINS = 96;
+function walkFix(J, cyc) {
+  if (!J.walkFix) {
+    J.walkFix = new Float32Array(WALK_BINS + 1); // zeros while measuring
+    const g = J.mesh.geometry, si = g.attributes.skinIndex, sw = g.attributes.skinWeight, bi = J.mesh.skeleton.bones, shoe = [], v = new THREE.Vector3();
+    for (let i = 0; i < g.attributes.position.count; i++) { let b = si.getX(i); if (sw.getY(i) > sw.getX(i)) b = si.getY(i); if (bi[b].name[0] === 'f' && bi[b].name[1] === 't') shoe.push(i); }
+    const mesh = J.mesh, keep = J.hips.position.y;
+    for (let i = 0; i <= WALK_BINS; i++) {
+      walkLegs(J, i / WALK_BINS); J.root.updateMatrixWorld(true); mesh.skeleton.update();
+      let m = 1e9; for (const k of shoe) { mesh.getVertexPosition(k, v); if (v.y < m) m = v.y; }
+      J.walkFix[i] = -m + 0.003; // soles 3 mm above the floor line, so the shoe never dips through between samples
+    }
+    J.hips.position.y = keep;
   }
+  const f = (((cyc % 1) + 1) % 1) * WALK_BINS, i = Math.floor(f);
+  return Math.max(J.walkFix[i], J.walkFix[i + 1]) - 0.002; // the higher of the two neighbours, so nothing dips between samples
+}
+function walkLegs(J, cyc) {
+  const Z0 = GAIT_M_PER_CYCLE * STANCE / 2, Rm = (L_TH + L_SH) * 0.997, ks = ['L', 'R'];
+  const hj = HIP_MID - HIP_BOB * (0.5 + 0.5 * Math.cos(4 * Math.PI * cyc));
+  J.hips.position.y = hj + 0.02 + 0.001 + walkFix(J, cyc);
+  ks.forEach((k, i) => {
+    const c = (((cyc + (i ? 0.5 : 0)) % 1) + 1) % 1, ph = footPitch(c);
+    let z, lift = 0;
+    if (c < STANCE) z = Z0 - c / STANCE * 2 * Z0;
+    else { const u = (c - STANCE) / (1 - STANCE); z = -Z0 + 2 * Z0 * (u * u * (3 - 2 * u)); lift = STEP_LIFT * Math.sin(Math.PI * u); }
+    // ankle height so the heel (toe up) or the ball of the foot (toe down) just touches the floor
+    const y = lift + (ph >= 0 ? ANK * Math.cos(ph) + 0.085 * Math.sin(ph) : ANK * Math.cos(ph) + 0.17 * Math.sin(-ph));
+    let dy = y - hj, D = Math.hypot(z, dy), zz = z; if (D > Rm) { zz *= Rm / D; dy *= Rm / D; D = Rm; } // out of reach: stretch only as far as the leg goes
+    const phi = Math.atan2(zz, -dy), psi = Math.acos(clamp((L_TH * L_TH + D * D - L_SH * L_SH) / (2 * L_TH * D), -1, 1)), a = phi + psi;
+    const b = Math.atan2(zz - L_TH * Math.sin(a), -(dy + L_TH * Math.cos(a)));
+    J['th' + k].rotation.set(-a, 0, 0); J['sh' + k].rotation.set(a - b, 0, 0); J['ft' + k].rotation.set(b - ph, 0, 0); _gz[i] = z / Z0;
+  });
+  return _gz;
+}
+function poseFigure(J, mode, phase = 0, gesture = 0) {
+  const work = mode === 'work', sitting = mode === 'sit' || work, st = work ? J.style : sitting ? 'sit' : '';
+  J.hips.position.y = 0.924;
+  const lean = sitting ? LEAN[st] : 0;
+  J.spine.rotation.set(lean, 0, 0);
+  J.head.rotation.set(st === 'back' ? 0.05 : st === 'chin' ? 0.12 : work ? 0.35 : 0, 0, 0); // yaw is set by glance
+  if (sitting) {
+    const { tj, a } = seatLegs(J), s = J.root.scale.x, dk = J.desk;
+    // desk items are in kit space; the kit sits dk.off behind the person (both follow the same chair), slid by (sx, sz) to stay on the table
+    const ku = dk && dk.kit.userData, onDesk = (x, y, z) => [(x + (ku.sx || 0)) / s, (y + (J.handLift || 0)) / s, (z + (ku.sz || 0) - dk.off) / s];
+    const lap = (k) => { const r = 0.23; return [(k === 'L' ? -1 : 1) * 0.1, tj - r * Math.sin(a) + 0.086 + 0.045 - (J.handLift || 0), r * Math.cos(a)]; };
+    const hand = { L: lap('L'), R: lap('R') };
+    if (work && dk) {
+      const b0 = dk.boxes[0], cx = (b0.min.x + b0.max.x) / 2, bob = Math.sin(phase * 7) * 0.005;
+      if (dk.laptop) { // palms on the palm rest, fingers over the keys
+        const y = b0.max.y + 0.055, z = b0.min.z + 0.035;
+        if (st === 'type' || st === 'chin') hand.R = onDesk(cx + 0.085, y + bob, z);
+        if (st === 'type') hand.L = onDesk(cx - 0.085, y - bob, z);
+      } else {         // pen hand on the page, the other hand flat beside it
+        const y = dk.boxes[1].max.y + 0.064, z = b0.min.z;
+        if (st === 'write' || st === 'chin') hand.R = onDesk(cx + 0.04, y + bob * 0.4, z + 0.08);
+        if (st === 'write') hand.L = onDesk(cx - 0.085, y + 0.01, z + 0.13);
+      }
+      if (st === 'chin') { // palm under the chin
+        const hk = J.headK, hy = J.hips.position.y + 0.06 + 0.52 * Math.cos(lean), hz = 0.52 * Math.sin(lean);
+        hand.L = [-0.01, hy + 0.06 * hk - 0.07, hz + 0.09 * hk - 0.01];
+      }
+    }
+    reach(J, 'L', hand.L, lean); reach(J, 'R', hand.R, lean);
+  } else {
+    const gz = mode === 'walk' ? walkLegs(J, phase / (Math.PI * 2)) : [0, 0];
+    if (mode === 'walk') J.spine.rotation.x = 0.04;
+    ['L', 'R'].forEach((k, i) => {
+      const sg = k === 'L' ? 1 : -1;
+      if (mode !== 'walk') { J['th' + k].rotation.set(0, 0, 0); J['sh' + k].rotation.set(0, 0, 0); J['ft' + k].rotation.set(0, 0, 0); }
+      // an arm swings forward as its own foot trails; the elbow bends a little more as the hand comes forward
+      const sw = gz[i] * 0.3, fwd = Math.max(0, -sw);
+      J['ua' + k].rotation.set(mode === 'walk' ? sw : 0, 0, -sg * 0.13); J['fa' + k].rotation.set(mode === 'walk' ? -(0.26 + fwd * 0.6) : -0.15, 0, 0);
+    });
+  }
+  J.gest = gesture; // the tutor's scan lifts her free arm by this (people/glb_people.js)
   if (gesture > 0) { J.uaR.rotation.x = -1.35 * gesture; J.uaR.rotation.z = -0.25 * gesture; J.faR.rotation.x = -0.25 * gesture; }
 }
-const STUDENT_COLORS = [0x7f9bb0, 0x8fa89a, 0xa89b8a, 0x9a8fb0, 0x7fa6a8];
+// which seats have a laptop (the desk kit's own dice), so the pose matches what's on the desk
+const kitHasLaptop = (seed) => { const r = rng(seed * 4813 + 17); r(); return r() < 0.7; };
+const deskStyle = (seed) => { const lap = kitHasLaptop(seed), u = rng(seed * 331 + 7)(); return lap ? (u < 0.6 ? 'type' : u < 0.85 ? 'chin' : 'back') : (u < 0.75 ? 'write' : 'back'); };
 const seatedChairs = furniture.filter((f) => !f.table && SEATED.has(f.idx % 6)).sort((p, q) => p.idx - q.idx);
-const seated = seatedChairs.map((f, i) => ({ J: makeFigure(STUDENT_COLORS[i % STUDENT_COLORS.length]), f }));
-const tutor = makeFigure(0xe07a5f), trainee = makeFigure(0xe9b44c);
-const crowd = Array.from({ length: 12 }, (_, i) => makeFigure(STUDENT_COLORS[(i + 2) % STUDENT_COLORS.length]));
+const seated = seatedChairs.map((f, i) => { const style = deskStyle(i + 1); return { J: makeFigure(STUDENT_COLORS[i % STUDENT_COLORS.length], i + 1, { style, pen: style === 'write' }), f }; });
+const tutor = makeFigure(0xf2efe8, 501, { fem: true, hair: 'bun', jacket: 0xd9694c, bottom: 0x2b2f36, shoe: 0x1e1e20, height: 0.99, model: 'meilin' }); // the GLB stage swaps in her own model
+const trainee = makeFigure(0xe9b44c, 502, { fem: false, hair: 'side', bottom: 0x283548, height: 1.0 });
+const crowd = Array.from({ length: 12 }, (_, i) => makeFigure(STUDENT_COLORS[(i + 3) % STUDENT_COLORS.length], 200 + i));
+// Real people: the GLB models are bound to each figure's posing skeleton, so every pose above drives them unchanged. The simple
+// figures stand in until they load (and stay if they cannot).
+import('./people/glb_people.js').then((m) => m.upgradePeople([...seated.map((s) => s.J), tutor, trainee, ...crowd]))
+  .catch((e) => console.warn('GLB people unavailable, keeping the simple figures', e));
 const tmpQ = new THREE.Vector3();
-function placeSeated(on) {
-  for (const s of seated) {
-    s.J.root.visible = on; if (!on) continue;
-    const ch = s.f.mesh; tmpQ.set(0, 0, -0.06).applyAxisAngle(UP, ch.rotation.y);
+// turn a seated head toward a world point (yaw only, clamped so necks don't twist)
+// a target far behind the shoulder gets a partial turn, not a twisted neck
+function glance(J, tx, tz, pitch) {
+  const q = J.root.position, d = tmpQ.set(tx - q.x, 0, tz - q.z).applyAxisAngle(UP, -J.root.rotation.y);
+  const yaw = Math.atan2(d.x, d.z);
+  J.head.rotation.set(pitch, Math.abs(yaw) > 1.6 ? Math.sign(yaw) * 0.35 : clamp(yaw, -1.0, 1.0), 0);
+}
+// speaker: seat index of whoever is talking (-1 for none); gaze: where the room looks by default
+const SEAT_ROOT = 0.17, KIT_ROOT = -0.06; // along the chair's facing: where a seated person's root is, and the desk kit's
+function placeSeated(on, speaker = -1, gaze = [0.2, -4.35]) {
+  const now = performance.now() / 1000;
+  seated.forEach((s, i) => {
+    s.J.root.visible = on; if (!on) return;
+    // forward on the seat, close enough to reach the desk; someone sitting back sits deeper in the chair
+    s.J.seatAt = s.J.style === 'back' || i === speaker ? SEAT_ROOT - 0.09 : SEAT_ROOT - (s.J.seatBack || 0); // the speaker sits back too; at the table, fuller bodies sit back by their extra depth
+    const ch = s.f.mesh; tmpQ.set(0, 0, s.J.seatAt).applyAxisAngle(UP, ch.rotation.y);
+    const kit = deskKits[i]; s.J.desk = kit ? { kit, boxes: kit.userData.boxes, laptop: kit.userData.laptop, off: s.J.seatAt - KIT_ROOT } : null;
     s.J.root.position.set(ch.position.x + tmpQ.x, 0, ch.position.z + tmpQ.z); s.J.root.rotation.y = ch.rotation.y;
-    poseFigure(s.J, 'sit');
+    if (i === speaker) { poseFigure(s.J, 'sit'); glance(s.J, gaze[0], gaze[1], 0); return; }
+    poseFigure(s.J, 'work', now + i * 1.7);
+    // working: eyes on their own desk, with a slow look around; when someone speaks, they look up at them
+    if (speaker >= 0) { const h = headOf(speaker); glance(s.J, h[0], h[2], 0.1); } else s.J.head.rotation.y = Math.sin(now * 0.23 + i * 2.1) * 0.18;
+  });
+}
+/* --- desk kits: a laptop or notebook, a pen and sometimes a phone or cup at every seat that has a student.
+   Low-poly, merged into one mesh per seat, and shown in every view (they follow the chairs through the layouts). */
+const DESK_Y = 0.762; // just above the table top (0.753), so the kit doesn't z-fight with it
+function makeDeskKit(seed) {
+  const r = rng(seed * 4813 + 17), pick = (a) => a[Math.floor(r() * a.length)];
+  const side = r() < 0.5 ? -1 : 1, P = [];
+  const laptop = r() < 0.7;
+  if (laptop) {
+    const shell = pick([0xc4c8cc, 0x4b4e53, 0xe6e6e8, 0x9aa0a6]), z0 = 0.64 + r() * 0.04, x0 = (r() - 0.5) * 0.12, tilt = 0.28 + r() * 0.12, ry = (r() - 0.5) * 0.25;
+    const lp = [];
+    // layers stay ≥3 mm apart so the depth buffer can separate them from dollhouse distance (closer ones flicker)
+    lp.push(piece(FG.box, shell, [0, 0.008, 0], [0.33, 0.016, 0.23]));
+    lp.push(piece(FG.box, 0x26292d, [0, 0.017, -0.01], [0.28, 0.004, 0.15])); // keyboard, 3 mm proud of the base
+    const lid = [piece(FG.box, shell, [0, 0, 0], [0.33, 0.236, 0.012]),
+      piece(FG.box, 0x16222c, [0, 0.006, -0.007], [0.3, 0.2, 0.004]),      // glass, 3 mm in front of the lid
+      piece(FG.box, 0x5aa6ff, [0, 0.016, -0.011], [0.22, 0.12, 0.002])];  // picture, 3 mm in front of the glass
+    lid.forEach((g) => { g.applyMatrix4(_pm.compose(_pp.set(0, 0.118 * Math.cos(tilt) + 0.016, 0.115 + 0.118 * Math.sin(tilt)), _pq.setFromEuler(_pe.set(tilt, 0, 0)), _ps.set(1, 1, 1))); lp.push(g); });
+    lp.forEach((g) => { g.applyMatrix4(_pm.compose(_pp.set(x0, DESK_Y, z0), _pq.setFromEuler(_pe.set(0, ry, 0)), _ps.set(1, 1, 1))); P.push(g); });
+  } else {
+    const cover = pick([0x2f6f9f, 0xc0503f, 0x3f8f6a, 0x222428, 0xd2a63c]), x0 = (r() - 0.5) * 0.1, ry = (r() - 0.5) * 0.5;
+    const nb = [piece(FG.box, cover, [0, 0.006, 0], [0.215, 0.012, 0.29]), piece(FG.box, 0xf3f1ea, [0.004, 0.0125, 0], [0.2, 0.012, 0.275])];
+    nb.forEach((g) => { g.applyMatrix4(_pm.compose(_pp.set(x0, DESK_Y, 0.6), _pq.setFromEuler(_pe.set(0, ry, 0)), _ps.set(1, 1, 1))); P.push(g); });
   }
+  // pen
+  const penX = side * (0.24 + r() * 0.05), pr = r() * 1.2 - 0.6;
+  const S = []; // pens and phones: thinner than a pixel from the dollhouse, so they're drawn only close up
+  S.push(piece(tube(0.005, 0.005, 0.15), pick([0x1f4fa8, 0x222222, 0xc13a3a]), [penX, DESK_Y + 0.005, 0.56], [1, 1, 1], [0, pr, Math.PI / 2]));
+  if (r() < 0.55) S.push(piece(FG.box, 0x1b1c1f, [-side * 0.27, DESK_Y + 0.004, 0.52 + r() * 0.06], [0.07, 0.008, 0.145], [0, (r() - 0.5) * 0.6, 0]));        // phone
+  if (r() < 0.4) P.push(piece(tube(0.036, 0.03, 0.095), pick([0xf0f0f0, 0x3a7ca5, 0xd9694c, 0x4e9a6b]), [-side * 0.34, DESK_Y + 0.048, 0.7]));                  // cup or bottle
+  // each item's box in kit space, for collision checks and for placing hands
+  const boxes = [...P, ...S].map((g) => { g.computeBoundingBox(); return g.boundingBox.clone(); });
+  const m = new THREE.Mesh(mergeGeometries(P), figMat); m.castShadow = true; model.add(m);
+  m.userData.boxes = boxes; m.userData.laptop = laptop;
+  m.userData.small = new THREE.Mesh(mergeGeometries(S), figMat); m.add(m.userData.small);
+  [...P, ...S].forEach((p) => p.dispose());
+  return m;
 }
-// keep standing and walking people out of tables and chairs, whatever layout the furniture is in (or moving to):
-// push the feet out of each piece's footprint, grown by a body radius, along the shortest way out
-function footprint(f) { // the piece's box in its own frame (pieces are a mesh, or a group once the furniture model loads)
-  if (f.box && f.box.of === f.mesh) return f.box;
-  const box = new THREE.Box3(), m = f.mesh;
-  m.updateMatrixWorld(true);
-  const inv = m.matrixWorld.clone().invert(), tmp = new THREE.Box3();
-  m.traverse((o) => { if (!o.geometry) return; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); tmp.copy(o.geometry.boundingBox).applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld)); box.union(tmp); });
-  box.of = m; f.box = box; return box;
-}
-function clearOfFurniture(x, z) {
-  for (let it = 0; it < 4; it++) {
-    let moved = false;
-    for (const f of furniture) {
-      const m = f.mesh, b = footprint(f);
-      if (b.isEmpty()) continue;
-      const r = f.table ? 0.26 : 0.2, c = Math.cos(m.rotation.y), s = Math.sin(m.rotation.y);
-      const dx = x - m.position.x, dz = z - m.position.z, lx = c * dx - s * dz, lz = s * dx + c * dz;
-      const x0 = b.min.x - r, x1 = b.max.x + r, z0 = b.min.z - r, z1 = b.max.z + r;
-      if (lx <= x0 || lx >= x1 || lz <= z0 || lz >= z1) continue;
-      const out = [[x0 - lx, 0], [x1 - lx, 0], [0, z0 - lz], [0, z1 - lz]].sort((p, q) => Math.abs(p[0] + p[1]) - Math.abs(q[0] + q[1]))[0];
-      const nx = lx + out[0], nz = lz + out[1];
-      x = m.position.x + c * nx + s * nz; z = m.position.z - s * nx + c * nz; moved = true;
-    }
-    if (!moved) break;
+const deskKits = seated.map((s, i) => makeDeskKit(i + 1));
+// a kit at the end seat of a table can poke past the edge: slide it back on (sx, sz in kit space, eased so it never jumps)
+const TOP_X = 0.78, TOP_Z = 0.38, _tInv = [], _tabs = [], _kc = new THREE.Vector3(), _kq = new THREE.Vector3();
+function kitShift(k, ry) {
+  let tab = -1, best = 1e9;
+  const b0 = k.userData.boxes[0]; _kc.set((b0.min.x + b0.max.x) / 2, 0, (b0.min.z + b0.max.z) / 2).applyAxisAngle(UP, ry).add(k.position);
+  const cx = _kc.x, cz = _kc.z; // the main item (laptop or notebook) decides which table the kit is on
+  _tInv.forEach((inv, t) => { _kc.set(cx, 0.76, cz).applyMatrix4(inv); const d = Math.max(Math.abs(_kc.x) - 0.8, Math.abs(_kc.z) - 0.4); if (d < best) { best = d; tab = t; } });
+  if (tab < 0 || best > 0.05) return [0, 0];
+  const inv = _tInv[tab]; let lo = 0, hi = 0, lz = 0, hz = 0;
+  for (const b of k.userData.boxes) for (const x of [b.min.x, b.max.x]) for (const z of [b.min.z, b.max.z]) {
+    _kq.set(x, 0, z).applyAxisAngle(UP, ry).add(k.position).applyMatrix4(inv);
+    lo = Math.max(lo, -TOP_X - _kq.x); hi = Math.max(hi, _kq.x - TOP_X); lz = Math.max(lz, -TOP_Z - _kq.z); hz = Math.max(hz, _kq.z - TOP_Z);
   }
-  return [x, z];
+  // shift in the table's frame, back to world, then into the kit's own frame
+  _kq.set(lo - hi, 0, lz - hz).transformDirection(_tabs[tab].mesh.matrixWorld).multiplyScalar(Math.hypot(lo - hi, lz - hz));
+  _kq.applyAxisAngle(UP, -ry); return [_kq.x, _kq.z];
 }
+function placeDesks() {
+  if (!_tabs.length) _tabs.push(...furniture.filter((f) => f.table));
+  _tInv.length = 0;
+  for (const f of _tabs) { f.mesh.updateWorldMatrix(true, false); _tInv.push((f.invW ||= new THREE.Matrix4()).copy(f.mesh.matrixWorld).invert()); }
+  seated.forEach((s, i) => {
+    const ch = s.f.mesh, k = deskKits[i], ry = ch.rotation.y, u = k.userData; tmpQ.set(0, 0, KIT_ROOT).applyAxisAngle(UP, ry);
+    k.position.set(ch.position.x + tmpQ.x, 0, ch.position.z + tmpQ.z); k.rotation.y = ry;
+    const [sx, sz] = kitShift(k, ry), e = u.sx === undefined ? 1 : 0.2;
+    u.sx = (u.sx ?? 0) + (sx - (u.sx ?? 0)) * e; u.sz = (u.sz ?? 0) + (sz - (u.sz ?? 0)) * e;
+    k.position.add(tmpQ.set(u.sx, 0, u.sz).applyAxisAngle(UP, ry));
+    u.small.visible = camera.position.distanceTo(k.position) < 4.5;
+  });
+}
+/* --- contact shadows: soft dark patches under people and under the things on the desks, so they sit on the floor
+   and the table instead of floating. One instanced mesh (one draw call), refreshed each frame. */
+const blobTex = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d');
+  const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(0.5, 'rgba(0,0,0,0.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c);
+})();
+const contactShadows = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2),
+  new THREE.MeshBasicMaterial({ map: blobTex, color: 0x000000, transparent: true, opacity: 0.32, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), 80);
+contactShadows.frustumCulled = false; contactShadows.renderOrder = 1; model.add(contactShadows);
+const _bm = new THREE.Matrix4(), _bo = new THREE.Vector3();
+function updateBlobs() {
+  let n = 0;
+  const put = (x, y, z, ry, sx, sz, k = 1) => { _pq.setFromAxisAngle(UP, ry); contactShadows.setMatrixAt(n++, _bm.compose(_pp.set(x, y, z), _pq, _ps.set(sx * k, 1, sz * k))); };
+  for (const J of [...seated.map((s) => s.J), tutor, trainee, ...crowd]) {
+    if (!J.root.visible) continue;
+    const q = J.root.position, ry = J.root.rotation.y, sit = J.hips.position.y < 0.7;
+    _bo.set(0, 0, sit ? 0.16 : 0.03).applyAxisAngle(UP, ry);
+    put(q.x + _bo.x, 0.006, q.z + _bo.z, ry, sit ? 0.62 : 0.5, sit ? 0.85 : 0.42);
+  }
+  for (const k of deskKits) { _bo.set(0, 0, 0.62).applyAxisAngle(UP, k.rotation.y); put(k.position.x + _bo.x, 0.756, k.position.z + _bo.z, k.rotation.y, 0.42, 0.32); }
+  contactShadows.count = n; contactShadows.instanceMatrix.needsUpdate = true;
+}
+// the gait cycle advances with the distance covered, so the step rate matches the pace (one full cycle ~1.3 m)
+const GAIT_M_PER_CYCLE = 1.3; // one full gait cycle (two steps of 0.65 m) per 1.3 m walked
+// back-and-forth pacing speeds (rad/s of the sine): average about 1 m/s, a natural walk, instead of a slow shuffle
+const PACE_TUTOR = 0.95, PACE_TRAINEE = 1.8;
 function placeStanding(J, spec, time) {
   J.root.visible = !!spec; if (!spec) return;
-  const [x, z] = clearOfFurniture(spec.x, spec.z);
-  J.root.position.set(x, 0, z);
+  const dx = spec.x - (J.px ?? spec.x), dz = spec.z - (J.pz ?? spec.z);
+  J.px = spec.x; J.pz = spec.z;
+  if (spec.walk && Math.hypot(dx, dz) < 0.2) J.gait = (J.gait ?? 0) + Math.hypot(dx, dz) / GAIT_M_PER_CYCLE * Math.PI * 2; // a jump (layout reset) doesn't count
+  J.root.position.set(spec.x, 0, spec.z);
   J.root.rotation.y = spec.face ?? 0;
-  poseFigure(J, spec.walk ? 'walk' : 'stand', spec.walk ? time * 7 : 0, spec.gesture || 0);
+  poseFigure(J, spec.walk ? 'walk' : 'stand', spec.walk ? (J.gait ?? 0) : 0, spec.gesture || 0);
 }
 const faceTo = (x, z, tx, tz) => Math.atan2(tx - x, tz - z);
-
-/* --- generated people (people/web/*.glb, see people/CHARACTER_PIPELINE.md). Each skinned person replaces a mannequin
-   and copies the mannequin's joint rotations every frame, so poseFigure and the scenarios stay unchanged.
-   bone local = inv(parentRest) · inv(parentFix) · mannequinJoint · fix · rest, where 'fix' turns the A-pose
-   arms down to the mannequin's straight-arm rest pose. */
-const PERSON_BONES = ['hips', 'spine', 'head', 'uaL', 'uaR', 'faL', 'faR', 'thL', 'thR', 'shL', 'shR'];
-const BONE_PARENT = { spine: 'hips', head: 'spine', uaL: 'spine', uaR: 'spine', faL: 'uaL', faR: 'uaR', thL: 'hips', thR: 'hips', shL: 'thL', shR: 'thR' };
-const SEAT_HIP_Y = 0.53;
-function makePerson(gltf) {
-  const obj = cloneSkinned(gltf.scene);
-  obj.updateMatrixWorld(true);
-  const B = {};
-  obj.traverse((o) => {
-    if (o.isBone && PERSON_BONES.includes(o.name)) B[o.name] = o;
-    if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; }
-  });
-  if (PERSON_BONES.some((n) => !B[n])) return null;
-  const W = {}, fix = {}, P = { obj, B, rest: {} };
-  for (const n of PERSON_BONES) { W[n] = B[n].getWorldQuaternion(new THREE.Quaternion()); fix[n] = new THREE.Quaternion(); }
-  for (const k of ['L', 'R']) {
-    const a = B['ua' + k].getWorldPosition(new THREE.Vector3()), b = B['fa' + k].getWorldPosition(new THREE.Vector3());
-    fix['ua' + k] = fix['fa' + k] = new THREE.Quaternion().setFromUnitVectors(b.sub(a).normalize(), V(0, -1, 0));
-  }
-  for (const n of PERSON_BONES) {
-    const pn = BONE_PARENT[n];
-    const pW = pn ? W[pn] : B[n].parent.getWorldQuaternion(new THREE.Quaternion());
-    P.rest[n] = { pre: pW.clone().invert().multiply(pn ? fix[pn].clone().invert() : new THREE.Quaternion()), post: fix[n].clone().multiply(W[n]) };
-  }
-  P.hipPos = B.hips.position.clone();
-  P.hipY = B.hips.getWorldPosition(new THREE.Vector3()).y;
-  return P;
-}
-function syncPerson(P, J) {
-  for (const n of PERSON_BONES) {
-    const r = P.rest[n];
-    P.B[n].quaternion.copy(r.pre).multiply(J[n].quaternion).multiply(r.post);
-  }
-  const y = J.hips.position.y;
-  P.B.hips.position.copy(P.hipPos);
-  P.B.hips.position.y += y < 0.7 ? SEAT_HIP_Y - P.hipY : y - 0.92;
-}
-function wearPerson(J, gltf) {
-  const P = makePerson(gltf);
-  if (!P) return;
-  J.hips.visible = false;       // keep the mannequin joints for posing, hide its shapes
-  J.root.add(P.obj); J.person = P;
-}
-function loadPeople() {
-  const loader = new GLTFLoader(), cache = {};
-  // shipped as base64 inside JSON (like the furniture), so any static host serves it; parsed in memory
-  const get = (id) => (cache[id] ||= fetch(`people/web/${id}.json`).then((r) => (r.ok ? r.json() : null)).then((j) => !j ? null
-    : new Promise((res) => loader.parse(Uint8Array.from(atob(j.glb), (ch) => ch.charCodeAt(0)).buffer, '', res, () => res(null))))
-    .catch(() => null));
-  const want = [[tutor, 'tutor'], [trainee, 'trainee'],
-    ...seated.map((s, i) => [s.J, 's' + String(i + 1).padStart(2, '0')]),
-    ...crowd.map((J, k) => [J, 's' + String(k + 1).padStart(2, '0')])];
-  for (const [J, id] of want) get(id).then((g) => { if (g) wearPerson(J, g); });
-}
-setTimeout(loadPeople, 800); // after the start screen is up, so the first load stays fast
 
 /* --- drawable overlays on the displays and the control panel */
 // Rects measured from the photo textures (where each real display appears on the photo-matched wall), so the overlay
@@ -2089,6 +2516,8 @@ const WEBCAMS = ['LF', 'LB', 'RF', 'RB'].map((id, k) => {
   return { id, n: k + 1, eye, pod };
 });
 const MIC_AT = [0.3, 2.74, -3.05];
+// where the trainee stands after teaching: just past the end of the front-left table, clear of it and of the desk kit
+const TRAINEE_SPOT = [-2.62, -3.72];
 const SC = {
   presence: {
     shots: [{ s: 0, p: [2.4, 3.3, 4.6], t: [-0.6, 0.8, -1.4] }, { s: 1, p: [0.5, 2.1, -0.5], t: [-3.3, 1.1, -2.36] }, { s: 2, p: [0.9, 2.7, 0.4], t: [-2.4, 0.9, -2.3] },
@@ -2131,13 +2560,13 @@ const SC = {
     run(u, S, time) {
       S.layout = 1; S.seated = true;
       Object.assign(S.screens, { FL: 'slide', FR: 'zoom' });
-      const walking = u >= 0.3 && u < 2, x = walking ? Math.sin((time - 0) * 0.35) * 1.6 : 0.2;
+      const walking = u >= 0.3 && u < 2, x = walking ? Math.sin(time * PACE_TUTOR) * 1.6 : 0.2;
       const A = seatNear(-1.2, 0.6), B = seatNear(1.4, 2.2), C = seatNear(-0.3, -1.6);
       const talk = u < 2 ? null : u < 3 ? (u > 2.1 ? A : null) : [[A, 3.0], [B, 3.3], [A, 3.55], [C, 3.75]].filter(([, t0]) => u > t0).pop()[0];
-      S.tutor = walking ? { x, z: -4.3, walk: true, face: Math.cos(time * 0.35) > 0 ? Math.PI / 2 : -Math.PI / 2 }
+      S.tutor = walking ? { x, z: -4.4, walk: true, face: Math.cos(time * PACE_TUTOR) > 0 ? Math.PI / 2 : -Math.PI / 2 }
         : { x: 0.2, z: -4.3, face: talk !== null ? faceTo(0.2, -4.3, headOf(talk)[0], headOf(talk)[2]) : 0, gesture: on(u, 1.0, 1.3) ? 0.7 : 0 };
       S.cone = [S.tutor.x, 1.35, -4.3];
-      if (talk !== null) { S.bubbles = [talk]; if (u > 2.2) S.cones.push({ from: PTZ_EYE, to: headOf(talk), r: 0.75 }); }
+      S.speaker = talk; if (talk !== null) { S.bubbles = [talk]; if (u > 2.2) S.cones.push({ from: PTZ_EYE, to: headOf(talk), r: 0.75 }); }
       S.pip = on(u, 1.1, 2);
       S.badge = u < 2 ? 'Back camera · following the tutor' : u < 3 ? 'Front camera · voice tracking' : 'Following the back-and-forth';
     },
@@ -2176,7 +2605,7 @@ const SC = {
       Object.assign(S.screens, { LF: `${w}:1`, LB: `${w}:2`, RF: `${w}:3`, RB: `${w}:4`, FL: u < 3.35 ? 'slide' : 'board:2', FR: 'slide:2' });
       if (u >= 1.1 && u < 2.2) S.bubbles = [[3, 1.15], [8, 1.35], [13, 1.55], [18, 1.75]].filter(([, t0]) => u > t0).map(([i]) => i);
       if (u >= 2 && u < 3) {
-        const ph = (u - 2) * 4.2, z = -1.0 - Math.cos(ph) * 2.6;
+        const ph = (u - 2) * 8, z = -1.0 - Math.cos(ph) * 2.6;
         S.tutor = { x: 0.05, z, walk: true, face: Math.sin(ph) > 0 ? 0 : Math.PI };
         if (u > 2.25) S.bubbles = [z < -1 ? 2 : 12];
       } else S.tutor = { x: 0.2, z: -4.35, face: u >= 3 ? faceTo(0.2, -4.35, -3, 1.18) : 0, gesture: on(u, 3.0, 3.5) ? 1 : 0 };
@@ -2212,8 +2641,8 @@ const SC = {
     run(u, S, time) {
       S.layout = 0; S.seated = true;
       Object.assign(S.screens, { FL: 'slide', FR: u > 0.15 ? 'zoom' : 'slide:2', LF: 'board:1', LB: 'board:2', RF: 'board:3', RB: 'board:4' });
-      const walking = u >= 0.9 && u < 2.1, ph = time * 0.35, x = walking ? Math.sin(ph) * 1.6 : 0.4, dir = Math.cos(ph);
-      S.tutor = { x, z: -4.3, walk: walking, face: walking ? (dir > 0 ? Math.PI / 2 : -Math.PI / 2) : 0 };
+      const walking = u >= 0.9 && u < 2.1, ph = time * PACE_TUTOR, x = walking ? Math.sin(ph) * 1.6 : 0.4, dir = Math.cos(ph);
+      S.tutor = { x, z: -4.4, walk: walking, face: walking ? (dir > 0 ? Math.PI / 2 : -Math.PI / 2) : 0 };
       if (u >= 0.95) S.cone = [x, 1.35, -4.3];
       if (u >= 2 && u < 3) { S.mic = 1; S.bubbles = [5]; }
       S.pip = u >= 2.95;
@@ -2226,14 +2655,15 @@ const SC = {
       S.layout = 1; S.seated = true;
       const teaching = u < 3;
       if (teaching) {
-        const still = u >= 1 && u < 2, x = still ? 0.2 : Math.sin(time * 0.4) * 0.9;
+        const still = u >= 1 && u < 2, x = still ? 0.2 : Math.sin(time * PACE_TRAINEE) * 0.65;
         S.trainee = still ? { x, z: -4.35, face: 0, gesture: on(u, 1.05, 1.5) ? 0.8 : 0 }
-          : { x, z: -4.35, walk: true, face: Math.cos(time * 0.4) > 0 ? Math.PI / 2 : -Math.PI / 2 };
+          : { x, z: -4.35, walk: true, face: Math.cos(time * PACE_TRAINEE) > 0 ? Math.PI / 2 : -Math.PI / 2 };
         S.cone = [x, 1.4, -4.35]; S.rec = Math.min(u, 3) / 3 * 290;
       } else {
-        const k = seg(u, 3.0, 3.6);
-        // step aside along the open strip in front of the first row (the old spot, -2.3/-3.6, is inside a table in rows)
-        S.trainee = { x: 0.2 - 1.75 * k, z: -4.35 - 0.1 * k, walk: k > 0 && k < 1, face: k < 1 ? -Math.PI / 2 : faceTo(-1.55, -4.45, 0.2, -4.35) };
+        // along the front lane, then up beside the end of the front-left table (not through it)
+        const k1 = seg(u, 3.0, 3.48), k2 = seg(u, 3.48, 3.6), moving = (k1 > 0 && k1 < 1) || (k2 > 0 && k2 < 1);
+        S.trainee = { x: 0.2 - (0.2 - TRAINEE_SPOT[0]) * k1, z: -4.35 + (TRAINEE_SPOT[1] + 4.35) * k2, walk: moving,
+          face: k1 < 1 ? -Math.PI / 2 : k2 < 1 ? 0 : faceTo(...TRAINEE_SPOT, 1.1, -5.3) };
         S.badge = 'Roles rotate · next teacher up';
       }
       if (u >= 1.15 && u < 2) S.bubbles = [[1, 1.15], [9, 1.4], [14, 1.65]].filter(([, t0]) => u > t0).map(([i]) => i);
@@ -2247,7 +2677,7 @@ const SC = {
       { s: 3, p: [0.3, 1.85, -1.3], t: [-0.6, 1.3, -5.3] }, { s: 4, p: [0.3, 1.85, -1.2], t: [-0.6, 1.3, -5.3] }],
     run(u, S) {
       S.layout = 1; S.seated = true;
-      S.trainee = { x: -1.55, z: -4.45, face: faceTo(-1.55, -4.45, 1.1, -5.3) };
+      S.trainee = { x: TRAINEE_SPOT[0], z: TRAINEE_SPOT[1], face: faceTo(...TRAINEE_SPOT, 1.1, -5.3) };
       S.tutor = { x: 2.75, z: -3.2, face: faceTo(2.75, -3.2, 0, -5) };
       S.screens.FL = u < 3 ? 'teach' : 'reflect';
       S.screens.FR = `video:${seg(u, 0.6, 3.6).toFixed(2)}:${u < 2 ? 0 : Math.min(4, 1 + Math.floor((u - 2) / 0.22))}`;
@@ -2260,25 +2690,27 @@ const SC = {
     run(u, S, time) {
       S.layout = 1; S.seated = false;
       Object.assign(S.screens, { LF: 'task:A', LB: 'task:B', RB: u >= 3.05 ? 'task:C:hint' : 'task:C', RF: 'task:D', FL: 'stations', FR: 'slide' });
-      // four groups of three at the side displays. In the third sentence the two groups on the left swap stations
-      // ("rotate"), walking the side aisle in two lanes so they pass without touching; the right-hand groups stay
-      // ("or stay with the task that suits them"). The rows leave no gaps to cut across, so nobody leaves the aisles.
+      // four groups of three at the side displays; they rotate one station clockwise in the third sentence
       const ST = [[-2.85, -2.19, -Math.PI / 2], [-2.85, 1.18, -Math.PI / 2], [2.85, 1.18, Math.PI / 2], [2.85, -2.19, Math.PI / 2]];
-      const DEST = [1, 0, 2, 3], LANE = [-2.57, -3.02];
-      const k = seg(u, 2.0, 2.95);
+      const k = seg(u, 2.05, 2.85), moving = k > 0 && k < 1;
       S.crowd = [];
       for (let gi = 0; gi < 4; gi++) for (let m = 0; m < 3; m++) {
-        const A = ST[gi], B = ST[DEST[gi]], off = (m - 1) * 0.5, dir = Math.sign(B[1] - A[1]), moving = gi < 2 && k > 0 && k < 1;
-        if (gi >= 2) { S.crowd.push({ x: A[0], z: A[1] + off, face: A[2] }); continue; }
-        const lx = LANE[gi], path = [[A[0], A[1] + off], [lx, A[1] + off + 0.3 * dir], [lx, B[1] + off - 0.3 * dir], [B[0], B[1] + off]];
+        const A = ST[gi], B = ST[(gi + 1) % 4], off = (m - 1) * 0.5;
+        // walk round the furniture, never through it: side groups along their aisle; the left-to-right group crosses
+        // behind the back row, the right-to-left group along a lane in front of the first row (the tutor waits in the
+        // centre aisle), stopping short of the teacher's desk
+        const lane = gi === 1 ? 4.15 + off * 0.3 : -4.33 + off * 0.05;
+        const path = gi === 0 || gi === 2 ? [[A[0], A[1] + off], [A[0], A[1] + off], [B[0], B[1] + off], [B[0], B[1] + off]]
+          : gi === 1 ? [[A[0], A[1] + off], [A[0], lane], [B[0], lane], [B[0], B[1] + off]]
+            : [[A[0], A[1] + off], [A[0], lane], [-2.75, lane], [B[0], B[1] + off]];
         const L = [0]; for (let i = 1; i < 4; i++) L.push(L[i - 1] + Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]));
         let d = k * L[3], i = 1; while (i < 3 && d > L[i]) i++;
         const f = (d - L[i - 1]) / Math.max(1e-6, L[i] - L[i - 1]), x = path[i - 1][0] + (path[i][0] - path[i - 1][0]) * f, z = path[i - 1][1] + (path[i][1] - path[i - 1][1]) * f;
         const face = moving ? Math.atan2(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]) : (k >= 1 ? B[2] : A[2]);
         S.crowd.push({ x, z, face, walk: moving });
       }
-      S.tutor = { x: 0.3, z: -4.3, face: u >= 3 ? faceTo(0.3, -4.3, 3, 1.18) : 0, gesture: on(u, 3.0, 3.6) ? 1 : 0 };
-      S.beams.push({ id: 'hint', from: [0.3, 2.0, -4.3], to: [HX - 0.2, Y_SIDE + 0.45, 1.18], k: seg(u, 3.0, 3.4), o: 1 });
+      S.tutor = { x: 0.3, z: -3.95, face: u >= 3 ? faceTo(0.3, -3.95, 3, 1.18) : 0, gesture: on(u, 3.0, 3.6) ? 1 : 0 };
+      S.beams.push({ id: 'hint', from: [0.3, 2.0, -3.95], to: [HX - 0.2, Y_SIDE + 0.45, 1.18], k: seg(u, 3.0, 3.4), o: 1 });
     },
   },
   presets: {
@@ -2362,7 +2794,7 @@ function sceneFrame(dt, time, now) {
 }
 function applyStage(S, dt, time) {
   driveLayout(dt, S.layout);
-  placeSeated(S.seated);
+  placeSeated(S.seated, S.speaker ?? -1, S.tutor ? [S.tutor.x, S.tutor.z] : [0.2, -4.35]);
   for (const id of Object.keys(screens)) drawScreen(id, S.screens[id] || null);
   const used = new Set();
   for (const b of S.beams) { setBeam(b.id, b.from, b.to, b.k, b.o ?? 1, b.arc ?? null); used.add(b.id); }
@@ -2524,6 +2956,7 @@ function frame() {
   // dollhouse: hide walls between the camera and the room, and the ceiling from above
   for (const wl of walls) wl.group.visible = wl.n.dot(tmpV.subVectors(camera.position, wl.p)) > -0.02;
   ceil.visible = camera.position.y < H - 0.02;
+  placeDesks(); updateBlobs();
   placePins(); placeSpotPins(); placePPins();
   if (ready) renderer.render(scene, camera);
   requestAnimationFrame(frame);
@@ -2536,5 +2969,5 @@ loadFaces((f) => { stLabel.textContent = `Loading the room… ${Math.round(f * 1
   ready = true; st.disabled = false; stLabel.textContent = 'Start guided tour'; $('startExplore').disabled = false; document.querySelectorAll('.affbtn').forEach((b) => { b.disabled = false; });
 }).catch(() => { stLabel.textContent = 'Photo failed to load'; $('glErr').textContent = "The room's photo didn't load. Check your connection and reload the page."; $('glErr').hidden = false; });
 audioFor(0);
-if (location.hostname === 'localhost') window.__dbg = { seek, setMode, setView, tour, state, camera, openInfo, pv, sun, scene, model, renderer, goSpot, SPOT, startScene, seekStep, sc: scenario, furniture, crowd, tutor, trainee, PCH, layoutCtl, screens, THREE };
+if (location.hostname === 'localhost') window.__dbg = { seek, setMode, setView, tour, state, camera, openInfo, pv, sun, scene, model, renderer, goSpot, SPOT, startScene, seekStep, sc: scenario, PCH, layoutCtl, screens, THREE, controls, deskKits, furniture, seated, tutor, trainee, crowd, poseFigure, placeStanding };
 </script>
